@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: cybit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      POSTGRES_DB: cybit
+    ports: ["127.0.0.1:55437:5432"]
+    volumes: ["data:/var/lib/postgresql/data"]
+volumes:
+  data:

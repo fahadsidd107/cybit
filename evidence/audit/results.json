@@ -1,0 +1,66 @@
+{
+  "version": "158.0.8127.108",
+  "errors": [],
+  "contrast": [
+    {
+      "theme": "dark",
+      "selector": ".copy .eyebrow",
+      "minimum": 1.14
+    },
+    {
+      "theme": "dark",
+      "selector": ".copy h1",
+      "minimum": 1.29
+    },
+    {
+      "theme": "dark",
+      "selector": ".copy h1 em",
+      "minimum": 1.11
+    },
+    {
+      "theme": "dark",
+      "selector": ".copy p",
+      "minimum": 1.01
+    },
+    {
+      "theme": "light",
+      "selector": ".copy .eyebrow",
+      "minimum": 1.19
+    },
+    {
+      "theme": "light",
+      "selector": ".copy h1",
+      "minimum": 2.6
+    },
+    {
+      "theme": "light",
+      "selector": ".copy h1 em",
+      "minimum": 2.12
+    },
+    {
+      "theme": "light",
+      "selector": ".copy p",
+      "minimum": 1.45
+    }
+  ],
+  "sizes": [],
+  "routes": [],
+  "logo": [
+    [
+      "M37 5H15L3 28l12 23h22l-9-12h-7l-6-11 6-11h7Z",
+      "rgb(168, 85, 247)"
+    ],
+    [
+      "M39 13l14 15-14 15-10-10 5-5-5-5Z",
+      "rgb(255, 122, 24)"
+    ],
+    [
+      "M37 5H15L3 28l12 23h22l-9-12h-7l-6-11 6-11h7Z",
+      "rgb(168, 85, 247)"
+    ],
+    [
+      "M39 13l14 15-14 15-10-10 5-5-5-5Z",
+      "rgb(255, 122, 24)"
+    ]
+  ]
+}

@@ -1,0 +1,78 @@
+CYBIT technology catalogue assets. Names and marks belong to their owners. No affiliation implied.
+SVG Logos by Gil Barbara, @iconify-json/logos 1.2.21, CC0.
+Devicon by konpa, @iconify-json/devicon 1.2.91, MIT. See DEVICON-LICENSE.txt.
+Simple Icons, CC0. See CC0.txt.
+Loki uses its own symbol. Mimir and Tempo use the Grafana family mark.
+
+react — SVG Logos react
+next-js — SVG Logos nextjs-icon
+typescript — SVG Logos typescript-icon
+node-js — SVG Logos nodejs-icon
+postgresql — SVG Logos postgresql
+docker — SVG Logos docker-icon
+three-js — SVG Logos threejs
+payload — SVG Logos payload
+javascript — SVG Logos javascript
+html — Simple Icons HTML5
+css — Simple Icons CSS
+github-actions — Simple Icons GitHub Actions
+vue — SVG Logos vue
+angular — SVG Logos angular-icon
+nuxt — SVG Logos nuxt-icon
+svelte — SVG Logos svelte-icon
+astro — SVG Logos astro-icon
+tailwind-css — SVG Logos tailwindcss-icon
+redux — SVG Logos redux
+zustand — Devicon zustand
+express — Simple Icons Express
+nestjs — SVG Logos nestjs
+java — SVG Logos java
+spring-boot — Simple Icons Spring Boot
+go — SVG Logos go
+gin — Simple Icons Gin
+rust — SVG Logos rust
+python — SVG Logos python
+django — SVG Logos django-icon
+flask — SVG Logos flask
+fastapi — SVG Logos fastapi-icon
+react-native — SVG Logos react
+pwa — SVG Logos pwa
+mongodb — SVG Logos mongodb-icon
+mysql — SVG Logos mysql-icon
+redis — SVG Logos redis
+firebase — SVG Logos firebase-icon
+graphql — SVG Logos graphql
+grpc — SVG Logos grpc
+websockets — SVG Logos websocket
+kafka — SVG Logos kafka-icon
+rabbitmq — SVG Logos rabbitmq-icon
+webhooks — SVG Logos webhooks
+kubernetes — SVG Logos kubernetes
+aws — SVG Logos aws
+gcp — SVG Logos google-cloud
+gitlab — SVG Logos gitlab-icon
+jenkins — SVG Logos jenkins
+linux — SVG Logos linux-tux
+terraform — SVG Logos terraform-icon
+shopify — SVG Logos shopify
+wordpress — SVG Logos wordpress-icon
+woocommerce — SVG Logos woocommerce-icon
+sanity — Simple Icons Sanity
+playwright — SVG Logos playwright
+jest — SVG Logos jest
+vitest — SVG Logos vitest
+react-testing-library — SVG Logos testing-library
+prometheus — SVG Logos prometheus
+grafana — SVG Logos grafana
+loki — Devicon grafanaloki
+tempo — SVG Logos grafana
+mimir — SVG Logos grafana
+opentelemetry — SVG Logos opentelemetry-icon
+sentry — SVG Logos sentry-icon
+webgl — Simple Icons WebGL
+motion — Devicon motion
+gsap — SVG Logos gsap
+solidity — Simple Icons Solidity
+openai — SVG Logos openai-icon
+gemini — SVG Logos google-gemini-icon
+mcp — SVG Logos model-context-protocol-icon

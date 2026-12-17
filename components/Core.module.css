@@ -1,0 +1,231 @@
+.core {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.16;
+  display: grid;
+  align-items: center;
+  color: #cbb6ee;
+  font:
+    500 clamp(9px, 0.74vw, 12px)/1.4 "JetBrains Mono Variable",
+    monospace;
+  letter-spacing: 0.08em;
+}
+.core:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 52%, #9333ea38, transparent 64%);
+  pointer-events: none;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, #000 64%, transparent 74%);
+}
+.scene > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.fallback {
+  width: 43%;
+  aspect-ratio: 1;
+  position: absolute;
+  left: 28.5%;
+  top: 23%;
+  transform: perspective(850px) rotateX(56deg) rotateY(12deg) rotateZ(-32deg);
+  transform-style: preserve-3d;
+}
+.fallback canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border: 2px solid #c297ff;
+  border-radius: 6%;
+  box-shadow:
+    0 0 25px #872fff99,
+    0 8px #2b2339,
+    0 10px #ad6aff;
+}
+.core {
+  container-type: inline-size;
+}
+.fallback canvas:nth-child(1) {
+  --z: -20cqw;
+  --s: 1.26;
+}
+.fallback canvas:nth-child(2) {
+  --z: -12cqw;
+  --s: 1.2;
+}
+.fallback canvas:nth-child(3) {
+  --z: -4cqw;
+  --s: 1.14;
+}
+.fallback canvas:nth-child(4) {
+  --z: 4cqw;
+  --s: 1.08;
+}
+.fallback canvas:nth-child(5) {
+  --z: 12cqw;
+  --s: 1.02;
+}
+.fallback canvas:nth-child(6) {
+  --z: 20cqw;
+  --s: 0.96;
+}
+.fallback canvas {
+  transform: translateZ(calc(var(--z) * var(--spread, 1))) scale(var(--s));
+}
+.telemetry {
+  position: absolute;
+  right: 6%;
+  top: 6%;
+  text-transform: uppercase;
+}
+.telemetry span:last-child,
+.core[data-active="true"] .telemetry span:first-child {
+  display: none;
+}
+.core[data-active="true"] .telemetry span:last-child {
+  display: inline;
+}
+@media (max-width: 480px) {
+  .telemetry {
+    top: 0;
+    right: 2%;
+  }
+}
+.state {
+  position: absolute;
+  left: 6%;
+  top: 6%;
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+  text-transform: uppercase;
+}
+.state:before {
+  content: "";
+  width: 6px;
+  aspect-ratio: 1;
+  background: #ff9238;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff7a18;
+}
+.modes {
+  position: absolute;
+  bottom: 1%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0px, 0.45vw, 8px);
+}
+.modes button {
+  min-height: 36px;
+  font: inherit;
+  color: inherit;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  padding: 6px clamp(4px, 0.7vw, 10px);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #9977bb66;
+  border-radius: 0;
+  cursor: pointer;
+}
+.modes button[aria-pressed="true"],
+.modes button:hover {
+  color: #fff;
+  border-color: #ff7a18;
+  background: #7536bb26;
+}
+.core:global([data-active="true"]) .state:before {
+  background: #d7adff;
+  box-shadow: 0 0 14px #b058ff;
+}
+:global(html[data-theme="light"]) .core {
+  color: #49205f;
+}
+:global(html[data-theme="light"]) .modes button {
+  color: #41204f;
+}
+@media (max-width: 480px) {
+  .core {
+    aspect-ratio: 1.05;
+  }
+  .state {
+    top: 0;
+    left: 2%;
+  }
+  .modes {
+    bottom: -2%;
+  }
+}
+.scene[data-ready="true"] .fallback,
+.scene > canvas[hidden] {
+  display: none;
+}
+.modes {
+  background: radial-gradient(
+    ellipse at center,
+    #050507e3 15%,
+    transparent 68%
+  );
+}
+:global(html[data-theme="light"]) .modes {
+  background: radial-gradient(ellipse at center, #fff 15%, transparent 68%);
+}
+.fallback,
+.fallback canvas {
+  transition:
+    transform 0.7s ease,
+    filter 0.7s;
+}
+.core[data-mode="0"] .fallback {
+  --spread: 0.65;
+}
+.core[data-mode="1"] .fallback canvas:nth-child(3) {
+  animation: restore 1.4s ease both;
+}
+@keyframes restore {
+  0%,
+  32% {
+    translate: 13% 0;
+    filter: brightness(0.36);
+  }
+  100% {
+    translate: 0;
+    filter: brightness(1);
+  }
+}
+.core[data-mode="2"] .fallback {
+  --spread: 1.19;
+}
+.core[data-mode="3"] .fallback canvas:not(:last-child) {
+  opacity: 0.56;
+  outline: 1px dashed #c084fc;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fallback,
+  .fallback canvas {
+    transition: none;
+    animation: none !important;
+  }
+}
+
+.fallback canvas {
+  background-color: #1b102c;
+}
+.fallback canvas:nth-child(6) {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath fill='%23a855f7' d='M37 5H15L3 28l12 23h22l-9-12h-7l-6-11 6-11h7Z'/%3E%3Cpath fill='%23ff7a18' d='M39 13l14 15-14 15-10-10 5-5-5-5Z'/%3E%3C/svg%3E")
+      center/46% no-repeat,
+    linear-gradient(130deg, #392a54, #120f19 60%, #241937);
+}

@@ -1,0 +1,11 @@
+{
+  "browser": "158.0.8127.108",
+  "issues": [
+    "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING",
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "checks": {
+    "home": 200
+  },
+  "error": "locator.waitFor: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('[data-ready=true]') to be visible\u001b[22m\n"
+}

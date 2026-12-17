@@ -1,0 +1,103 @@
+{
+  "browser": "158.0.8127.108",
+  "issues": [
+    "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each tim",
+    "Unable to preventDefault inside passive event listener invocation.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING",
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "checks": {
+    "home": 200,
+    "rest": {
+      "pulses": 0,
+      "gradientSignatures": {},
+      "width": 1403,
+      "theme": "dark"
+    },
+    "activated": {
+      "pulses": 0,
+      "gradientSignatures": {},
+      "width": 1403,
+      "theme": "dark"
+    },
+    "stationary": {
+      "pulses": 0,
+      "gradientSignatures": {},
+      "width": 1403,
+      "theme": "dark"
+    },
+    "text": {
+      "pulses": 0,
+      "gradientSignatures": {},
+      "width": 1403,
+      "theme": "dark"
+    },
+    "exit": {
+      "pulses": 0,
+      "gradientSignatures": {},
+      "width": 1403,
+      "theme": "dark"
+    },
+    "Create": {
+      "pulses": 0,
+      "gradientSignatures": {},
+      "width": 1403,
+      "theme": "dark"
+    },
+    "Repair": "true",
+    "Evolve": "true",
+    "Blueprint": {
+      "pulses": 5,
+      "gradientSignatures": {
+        "6:210": 43
+      },
+      "width": 1403,
+      "theme": "dark"
+    },
+    "light": {
+      "pulses": 10,
+      "gradientSignatures": {
+        "6:210": 101
+      },
+      "width": 1403,
+      "theme": "light"
+    },
+    "loss": [
+      true
+    ],
+    "fallback": {
+      "pulses": 15,
+      "gradientSignatures": {
+        "6:210": 137
+      },
+      "width": 1403,
+      "theme": "light"
+    },
+    "mobile": {
+      "pulses": 16,
+      "gradientSignatures": {
+        "6:210": 152
+      },
+      "width": 400,
+      "theme": "dark"
+    },
+    "scroll": {
+      "pulses": 17,
+      "gradientSignatures": {
+        "6:210": 168
+      },
+      "width": 400,
+      "theme": "dark"
+    },
+    "reduced": {
+      "pulses": 17,
+      "gradientSignatures": {
+        "6:210": 176
+      },
+      "width": 400,
+      "theme": "dark"
+    }
+  },
+  "error": "page.waitForURL: Timeout 45000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/services\" until \"load\"\n  navigated to \"http://127.0.0.1:3117/\"\n============================================================"
+}

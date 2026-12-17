@@ -1,0 +1,5 @@
+import Link from 'next/link'
+import Intake from '@/components/Intake'
+import {Suspense} from 'react'
+export const metadata={title:'Contact CYBIT'}
+export default function Page(){return <section className="request"><h1>Contact CYBIT</h1><p>Tell us about your goals and constraints.</p><Suspense><Intake kind="contact"/></Suspense><Link href="/book-meeting">Request a meeting →</Link> · <Link href="/start-project">Project brief →</Link></section>}
