@@ -111,6 +111,7 @@ try {
     await p.evaluate(() => document.documentElement.scrollWidth),
   );
   await btn("Open assistant").click();
+  await btn("Reset").click();
   await btn("View prices").click();
   await p.locator(".assistant a").click();
   await p.waitForURL("**/pricing");

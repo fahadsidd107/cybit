@@ -98,6 +98,7 @@ function drawPlate(canvas: HTMLCanvasElement, index: number, logo = false) {
     c.font = "500 23px monospace";
     c.textAlign = "center";
     c.fillText("C Y B I T   /   E N G I N E E R I N G", 0, 265);
+    c.rotate(-0.5);
     c.scale(9.4, 9.4);
     c.translate(-28, -28);
     logos.forEach((shape, i) => {

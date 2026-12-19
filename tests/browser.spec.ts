@@ -52,7 +52,7 @@ test('Staff, client scope, downloads, public intake and recruitment',async({page
  const pdf=await PDFDocument.create();pdf.addPage()
  await page.locator('[name=cv]').setInputFiles({name:'cv.pdf',mimeType:'application/pdf',buffer:Buffer.from(await pdf.save())})
  }
- await page.locator('[name=description]').fill('Fictional quality check')
+ await page.locator('textarea[name=description]').fill('Fictional quality check')
  await page.locator('[name=consent]').check()
  await page.getByText('Review details').click()
  await page.getByText('Confirm and submit').click()

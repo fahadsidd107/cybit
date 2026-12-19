@@ -5,46 +5,276 @@
     {
       "theme": "dark",
       "selector": ".copy .eyebrow",
-      "minimum": 1.14
+      "minimum": 7.11
     },
     {
       "theme": "dark",
       "selector": ".copy h1",
-      "minimum": 1.29
+      "minimum": 4.4
     },
     {
       "theme": "dark",
       "selector": ".copy h1 em",
-      "minimum": 1.11
+      "minimum": 4.51
     },
     {
       "theme": "dark",
       "selector": ".copy p",
-      "minimum": 1.01
+      "minimum": 7.55
     },
     {
       "theme": "light",
       "selector": ".copy .eyebrow",
-      "minimum": 1.19
+      "minimum": 6.48
     },
     {
       "theme": "light",
       "selector": ".copy h1",
-      "minimum": 2.6
+      "minimum": 5.85
     },
     {
       "theme": "light",
       "selector": ".copy h1 em",
-      "minimum": 2.12
+      "minimum": 4.27
     },
     {
       "theme": "light",
       "selector": ".copy p",
-      "minimum": 1.45
+      "minimum": 6.62
     }
   ],
-  "sizes": [],
-  "routes": [],
+  "sizes": [
+    [
+      320,
+      320
+    ],
+    [
+      375,
+      375
+    ],
+    [
+      390,
+      390
+    ],
+    [
+      768,
+      768
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1280,
+      1280
+    ],
+    [
+      1440,
+      1440
+    ],
+    [
+      1920,
+      1920
+    ],
+    [
+      2560,
+      2560
+    ]
+  ],
+  "routes": [
+    [
+      "services",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "7",
+        "protection": "0.430",
+        "zones": "31"
+      }
+    ],
+    [
+      "industries",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "30"
+      }
+    ],
+    [
+      "solutions",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "32"
+      }
+    ],
+    [
+      "technologies",
+      200,
+      {
+        "circuit": "",
+        "branches": "1",
+        "hotChips": "1",
+        "currents": "5",
+        "protection": "0.442",
+        "zones": "36"
+      }
+    ],
+    [
+      "work",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "11",
+        "protection": "0.444",
+        "zones": "31"
+      }
+    ],
+    [
+      "labs",
+      200,
+      {
+        "circuit": "",
+        "branches": "5",
+        "hotChips": "3",
+        "currents": "14",
+        "protection": "0.442",
+        "zones": "22"
+      }
+    ],
+    [
+      "about",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "17"
+      }
+    ],
+    [
+      "team",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "13"
+      }
+    ],
+    [
+      "careers",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.442",
+        "zones": "14"
+      }
+    ],
+    [
+      "insights",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "14"
+      }
+    ],
+    [
+      "pricing",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "31"
+      }
+    ],
+    [
+      "contact",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "8"
+      }
+    ],
+    [
+      "project-estimator",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "20"
+      }
+    ],
+    [
+      "website-review",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "8"
+      }
+    ],
+    [
+      "start-project",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "12"
+      }
+    ],
+    [
+      "book-meeting",
+      200,
+      {
+        "circuit": "",
+        "branches": "2",
+        "hotChips": "1",
+        "currents": "8",
+        "protection": "0.444",
+        "zones": "10"
+      }
+    ]
+  ],
   "logo": [
     [
       "M37 5H15L3 28l12 23h22l-9-12h-7l-6-11 6-11h7Z",
@@ -62,5 +292,6 @@
       "M39 13l14 15-14 15-10-10 5-5-5-5Z",
       "rgb(255, 122, 24)"
     ]
-  ]
+  ],
+  "axe": []
 }

@@ -47,7 +47,8 @@ export async function mount(
   const rig = new T.Group(),
     assembly = new T.Group();
   rig.add(assembly);
-  const faces: T.MeshBasicMaterial[] = [],
+  const bands: T.Mesh[] = [],
+    faces: T.MeshBasicMaterial[] = [],
     outlines: T.LineBasicMaterial[] = [],
     mark: T.Mesh[] = [];
   const gl = context;
@@ -149,6 +150,7 @@ export async function mount(
     const band = new T.Mesh(border, level === 2 ? bronze : violet);
     band.position.z = 0.06;
     group.add(band);
+    bands.push(band);
     const pins = new T.InstancedMesh(
       new T.BoxGeometry(0.042, 0.132, 0.092),
       pin,
@@ -187,6 +189,7 @@ export async function mount(
           ],
         );
         logo.position.z = 0.265;
+        logo.rotation.z = 0.5;
         group.add(logo);
         mark.push(logo);
       });
@@ -355,24 +358,31 @@ export async function mount(
       dx = approach(dx, reduced ? 0 : targetX);
       dy = approach(dy, reduced ? 0 : targetY);
       energy = approach(energy, targetEnergy);
+      // Preserve the projected clearance above the mode bar as layers move apart.
+      const narrow = host.clientWidth < 480;
+      const extension = Math.max(0, spread - 0.74);
+      camera.position.z = approach(
+        camera.position.z,
+        16.9 + extension * 5 + (narrow ? 0.68 : 0),
+      );
       camera.position.x = dx * 0.68;
       camera.position.y = -dy * 0.54;
       camera.lookAt(0, 0, 0);
       assembly.rotation.x = approach(
         assembly.rotation.x,
-        -0.97 + 0.1 * dy - (blueprint ? 0.08 : 0),
+        -1.025 + 0.085 * dy - (blueprint ? 0.08 : 0),
       );
-      assembly.rotation.y = approach(assembly.rotation.y, 0.23 + 0.14 * dx);
+      assembly.rotation.y = approach(assembly.rotation.y, 0.205 + 0.14 * dx);
       assembly.rotation.z = approach(
         assembly.rotation.z,
         -0.55 + dx * 0.115 + 0.022 * Math.sin(t * 0.66),
       );
-      assembly.position.y = 0.23 + 0.036 * Math.sin(t * 1.35);
+      assembly.position.y = 0.39 + 0.036 * Math.sin(t * 1.35);
       spread = approach(
         spread,
-        0.715 +
+        0.777 +
           0.068 * energy +
-          (mode === 2 ? 0.145 : blueprint ? 0.086 : mode === 0 ? -0.158 : 0) +
+          (mode === 2 ? 0.128 : blueprint ? 0.065 : mode === 0 ? -0.158 : 0) +
           (reduced ? 0 : Math.min(0.075, scrollY / 2700)),
       );
       const broken =
@@ -388,7 +398,8 @@ export async function mount(
           (i % 2 ? 1 : -1) * 0.52 * loose + (i === 3 ? 0.67 * broken : 0);
         plate.rotation.z =
           (i % 2 ? 1 : -1) * 0.11 * loose + (i === 3 ? 0.12 * broken : 0);
-        faces[i].wireframe = blueprint;
+        bands[i].visible = !blueprint;
+        faces[i].wireframe = blueprint && i !== 5;
         outlines[i].opacity = blueprint ? 1 : 0.59 + 0.33 * energy;
         faces[i].color.setScalar(
           (i === 3 ? 1 - broken * 0.75 : 1) * (0.88 + energy * 0.12),

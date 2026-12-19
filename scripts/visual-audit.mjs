@@ -3,7 +3,7 @@ import sharp from 'sharp'
 import {writeFile,mkdir} from 'node:fs/promises'
 import {AxeBuilder} from '@axe-core/playwright'
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
-const p=await browser.newPage({viewport:{width:1440,height:900}})
+const context=await browser.newContext({viewport:{width:1440,height:900}});const p=await context.newPage()
 const out='evidence/audit/'
 await mkdir(out,{recursive:true})
 const data={version:browser.version(),errors:[],contrast:[],sizes:[],routes:[]}
@@ -23,17 +23,20 @@ try{
  const {x,y,width,height}=await el.boundingBox()
  const fg=await el.evaluate(e=>getComputedStyle(e).color.match(/\d+/g).map(Number))
  const palette=selector.endsWith('em')?(theme==='dark'?[[168,85,247],[209,106,208],[255,122,24]]:[[118,35,189],[180,58,142],[180,68,5]]):[fg]
- const style=await p.addStyleTag({content:selector+'{ -webkit-text-fill-color:transparent!important;text-shadow:none!important } .copy h1 em{background:none!important}'})
+ const rects=await el.evaluate(e=>Array.from(e.childNodes).filter(n=>n.nodeType===3&&n.textContent.trim()).flatMap(n=>{const r=document.createRange();r.selectNodeContents(n);return [...r.getClientRects()].map(x=>x.toJSON())}))
+ const style=await p.addStyleTag({content:'.copy,.copy *{ -webkit-text-fill-color:transparent!important;text-shadow:none!important } .copy h1 em{background:none!important}'})
  let min=100
  for(const ratio of [.2,.5,.75]){
  await p.mouse.move(x+width*ratio,y+height/2,{steps:4})
  await p.waitForTimeout(330)
- const left=Math.ceil(x)+(selector.includes('eyebrow')?43:0),top=Math.ceil(y)
- const buf=await p.screenshot({clip:{x:left,y:top,width:Math.floor(width+x-left),height:Math.floor(height)-1}})
+ const buf=await p.screenshot()
  const pixels=await sharp(buf).removeAlpha().raw().toBuffer()
- for(let i=0;i<pixels.length;i+=3){const l=lum([pixels[i],pixels[i+1],pixels[i+2]])+.05
+ for(const r of rects)for(let yp=Math.ceil(r.top+2);yp<r.bottom-2;yp++)for(let xp=Math.ceil(r.left+1);xp<r.right-1;xp++){
+ const i=(yp*1440+xp)*3
+ const l=lum([pixels[i],pixels[i+1],pixels[i+2]])+.05
  for(const c of palette){const t=lum(c)+.05;min=Math.min(min,Math.max(l/t,t/l))}}
  }
+ if(!rects.length)throw Error(selector)
  await style.evaluate(e=>e.remove())
  data.contrast.push({theme,selector,minimum:+min.toFixed(2)})
  console.log(data.contrast.at(-1));await save()
