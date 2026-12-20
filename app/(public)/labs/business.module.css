@@ -1,0 +1,274 @@
+.brand,
+.brand strong,
+.brand nav,
+.legend,
+.agenda article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand,
+.legend,
+.agenda article {
+  justify-content: space-between;
+}
+.brand {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
+}
+.brand strong {
+  font-size: 24px;
+  letter-spacing: -0.05em;
+}
+.brand nav {
+  gap: 4px;
+}
+.brand.brand button {
+  border: 0;
+  background: transparent;
+  padding: 8px 11px;
+  font-size: 14px;
+}
+.brand.brand button[aria-pressed="true"],
+.brand.brand button:hover {
+  background: var(--accent);
+  color: white;
+}
+:is(.erp, .desk, .freight, .crm) h2 {
+  font-size: clamp(29px, 4vw, 48px);
+  font-weight: 650;
+  margin-block: 18px 26px;
+}
+.erp {
+  font-variant-numeric: tabular-nums;
+  --accent: #1c54cf;
+}
+.erp .brand strong {
+  color: var(--accent);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 16px;
+  margin-block: 22px;
+}
+.legend b {
+  margin-right: auto;
+}
+.legend span {
+  font-size: 12px;
+}
+.legend span:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #3166d8;
+  margin-right: 6px;
+}
+.legend span:last-child:before {
+  background: #78ccc5;
+}
+.chart {
+  display: flex;
+  align-items: end;
+  height: 192px;
+  gap: 3%;
+  margin: 16px 0 42px;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--line) 0 1px,
+    transparent 1px 25%
+  );
+}
+.chart.chart button,
+.chart.chart button[aria-pressed="true"] {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: end;
+  gap: 4%;
+  padding: 0;
+}
+.chart.chart button:hover,
+.chart.chart button[aria-pressed="true"] {
+  background: #325dc60a;
+}
+.chart button span {
+  position: absolute;
+  bottom: -27px;
+  font-size: 12px;
+}
+.chart i {
+  width: 34%;
+  max-width: 34px;
+  background: #3166d8;
+  border-radius: 5px 5px 0 0;
+}
+.chart i + i {
+  background: #78ccc5;
+}
+.stock {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.track {
+  height: 8px;
+  background: var(--line);
+  border-radius: 8px;
+  margin: 10px 0 16px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #f06520;
+}
+.crm {
+  --accent: #693597;
+}
+.crm .brand strong,
+.crm h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.crm .brand strong {
+  font-size: 32px;
+  font-style: italic;
+}
+.crm section {
+  padding: 10px 14px;
+  background: #e8e1f4;
+  border-radius: 20px;
+}
+.crm section:nth-child(2) {
+  background: #f9e9d8;
+}
+.crm section:nth-child(3) {
+  background: #d7eee3;
+}
+.crm section > h3 {
+  font-size: 17px;
+}
+.crm article {
+  box-shadow: 0 3px 6px #3e126309;
+}
+.crm button {
+  border-radius: 40px;
+}
+.agenda article > * {
+  flex: 1;
+  min-width: 120px;
+}
+.freight {
+  --accent: #a63806;
+  font-variant-numeric: tabular-nums;
+}
+.freight .brand {
+  background: #24231f;
+  padding: 16px 22px;
+  color: white;
+}
+.freight .brand strong {
+  font-style: italic;
+  font-weight: 900;
+  color: #ff8139;
+}
+.freight .brand button {
+  color: white;
+}
+.freight .brand button[aria-pressed="true"],
+.freight form button {
+  background: #ff8139;
+  color: #221c13;
+}
+.freight h2 {
+  text-transform: uppercase;
+  font-weight: 850;
+  letter-spacing: -0.06em;
+}
+.freight :is(button, article, select, input) {
+  border-radius: 2px;
+}
+.freight article {
+  border-top: 4px solid #ed732e;
+}
+.freight ol {
+  border-left: 2px solid #ed732e;
+  margin-left: 10px;
+  padding-left: 28px;
+}
+.desk {
+  --accent: #096960;
+}
+.desk .brand strong {
+  font-weight: 850;
+  color: #096960;
+}
+.desk .brand strong svg {
+  background: #096960;
+  border-radius: 14px;
+  color: #fff;
+  padding: 6px;
+  width: 40px;
+  height: 40px;
+}
+.desk form,
+.freight form {
+  background: var(--panel);
+  padding: 16px 22px;
+  border: 1px solid var(--line);
+}
+.desk form {
+  border-radius: 18px;
+}
+.desk form button {
+  background: #096960;
+  color: white;
+}
+.desk article {
+  border-radius: 22px;
+  box-shadow: 0 8px 20px #174c4810;
+}
+.desk article button {
+  margin: 4px 5px 3px 0;
+}
+.desk article small {
+  background: #ddf6f1;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+@media (max-width: 760px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .brand.brand button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .brand {
+    margin-bottom: 20px;
+  }
+  .chart {
+    height: 144px;
+  }
+  .freight form,
+  .desk form {
+    padding: 12px;
+  }
+  .brand nav {
+    gap: 1px;
+  }
+  .agenda article > * {
+    flex-basis: 100%;
+  }
+}

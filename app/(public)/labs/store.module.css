@@ -1,0 +1,226 @@
+.top,
+.lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.top strong,
+.mobile strong {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.top strong svg {
+  color: var(--accent);
+}
+.lead {
+  padding: 34px 0;
+  align-items: end;
+  border: none;
+}
+.lead p {
+  width: 320px;
+}
+.dine .top strong,
+.reserve .top strong {
+  font:
+    italic 700 31px Georgia,
+    serif;
+  color: var(--accent);
+}
+.dine .lead h2,
+.reserve.reserve h2 {
+  font:
+    normal clamp(33px, 4vw, 60px)/1 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 10px 0;
+}
+.shop .lead h2 {
+  font:
+    800 clamp(38px, 5vw, 76px)/1 Arial,
+    sans-serif;
+  letter-spacing: -0.075em;
+  margin: 10px 0;
+}
+.dine.dine button,
+.reserve.reserve button {
+  border-radius: 26px;
+}
+:is(.shop, .dine, .reserve, .mobile) .top button {
+  border: 0;
+  background: transparent;
+}
+:is(.shop, .dine, .reserve, .mobile):is(.shop, .dine, .reserve, .mobile)
+  button:is([aria-pressed="true"], :hover:not(:disabled)),
+:is(.shop, .dine) article > button:last-child,
+.mobile article button {
+  background: var(--accent);
+  color: var(--base);
+  border-color: var(--accent);
+}
+.dine.dine article,
+.shop.shop article {
+  overflow: hidden;
+  padding: 0 0 20px;
+}
+.dine.dine article {
+  border-radius: 60px 60px 14px 14px;
+  text-align: center;
+  padding-top: 20px;
+}
+.dine.dine article:has(svg) {
+  padding-top: 0;
+}
+.dine.dine article h3 {
+  font:
+    normal 27px Georgia,
+    serif;
+}
+.shop.shop article {
+  border-radius: 0;
+  padding: 16px;
+}
+:is(.shop, .dine) article > svg {
+  width: 100%;
+  margin-bottom: 20px;
+}
+.dine article > svg {
+  border-bottom: 4px double var(--accent);
+}
+.shop .top strong {
+  font-style: italic;
+}
+.shop article > button {
+  width: 100%;
+}
+.booking {
+  display: grid;
+  grid-template-columns: 0.85fr 1.4fr;
+  gap: clamp(24px, 5vw, 84px);
+  margin: 38px auto;
+}
+.booking aside {
+  background: #18382f;
+  align-self: start;
+  border-radius: 200px 200px 18px 18px;
+  overflow: hidden;
+  color: #fff9e2;
+}
+.booking aside > div {
+  padding: 8px 8% 36px;
+}
+.booking aside p,
+.booking aside small {
+  color: #d9e3ce;
+}
+.booking aside svg {
+  width: 100%;
+  display: block;
+}
+.reserve .booking aside h2 {
+  font-size: clamp(30px, 3vw, 44px);
+}
+.schedule {
+  background: var(--panel);
+  padding: clamp(15px, 3vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.schedule button span {
+  display: block;
+  font-size: 11px;
+}
+.schedule.schedule button:has(span) {
+  flex-direction: column;
+  min-height: 60px;
+  padding: 2px;
+  gap: 2px;
+}
+.schedule button:disabled {
+  text-decoration: line-through;
+}
+.history {
+  padding: 28px 0;
+}
+.history [aria-live] > div {
+  border-bottom: 1px solid var(--line);
+  padding-block: 15px;
+  justify-content: space-between;
+}
+.mobile {
+  padding: 22px 0;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0 22px,
+    #6de1cb21 23px,
+    transparent 24px
+  );
+}
+.mobile.mobile button {
+  padding: 8px;
+  font-size: 13px;
+  border-radius: 18px;
+}
+.fit {
+  background: linear-gradient(125deg, #a5f8bf, #46d2cc);
+  color: #082833;
+  padding: 24px;
+  border-radius: 22px;
+  margin-top: 22px;
+}
+.fit.fit small {
+  color: #14413b;
+}
+.fit progress {
+  accent-color: #103d30;
+  width: 100%;
+}
+@media (max-width: 800px) {
+  .booking {
+    grid-template-columns: 1fr;
+    margin: 18px 0;
+  }
+  .booking aside {
+    border-radius: 16px;
+    display: grid;
+    grid-template-columns: 30% 1fr;
+  }
+  .booking aside svg {
+    height: 100%;
+  }
+  .booking aside > div {
+    padding: 14px;
+  }
+  .booking aside p {
+    font-size: 13px;
+    margin: 6px 0;
+  }
+  .booking aside strong {
+    font-size: 12px;
+  }
+  .lead {
+    gap: 0;
+    padding: 20px 0;
+  }
+  .top {
+    gap: 0;
+  }
+  .top button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .dine.dine article {
+    border-radius: 14px;
+  }
+  .reserve .booking aside h2 {
+    font-size: 24px;
+  }
+}

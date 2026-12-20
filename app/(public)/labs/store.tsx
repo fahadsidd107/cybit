@@ -10,6 +10,9 @@ import {
   money,
   useSession,
 } from "./shared";
+import { StillLife, Scenery } from "./StoreArt";
+import t from "./store.module.css";
+import { Waves, ShoppingBag, Leaf, AudioLines } from "lucide-react";
 import s from "./labs.module.css";
 
 export function Commerce() {
@@ -79,15 +82,56 @@ function Store({ dine }: { dine: boolean }) {
     go(queue);
   }
   return (
-    <>
-      <Stats
-        values={{
-          [queue]: orders.length,
-          "Order value": money(orders.reduce((a, b) => a + b.total, 0)),
-          "In stock": items.reduce((a, b) => a + b.stock, 0),
-        }}
-      />
-      <Tabs items={[shop, "Cart", queue, admin]} value={tab} change={go} />
+    <div className={dine ? t.dine : t.shop}>
+      <div className={t.top}>
+        <strong>
+          {dine ? (
+            <>
+              <Leaf /> Pomodoro
+            </>
+          ) : (
+            <>
+              <ShoppingBag /> FORM / 04
+            </>
+          )}
+        </strong>
+        <Tabs items={[shop, "Cart", queue, admin]} value={tab} change={go} />
+        <button onClick={() => go("Cart")}>
+          {basket.reduce((n, i) => n + cart[i.id], 0)} items · {money(total)}
+        </button>
+      </div>
+      <div className={t.lead}>
+        <div>
+          <small>
+            {dine
+              ? "Trattoria · Market kitchen"
+              : "Furniture & lighting / Collection 01"}
+          </small>
+          <h2>
+            {tab === shop
+              ? dine
+                ? "A little taste of Italy."
+                : "Objects for work."
+              : tab}
+          </h2>
+        </div>
+        {tab === shop && (
+          <p>
+            {dine
+              ? "Pick your favorites, then choose your table at checkout."
+              : "A small collection of everyday pieces for a quieter workspace."}
+          </p>
+        )}
+      </div>
+      {(tab === admin || tab === queue) && (
+        <Stats
+          values={{
+            [queue]: orders.length,
+            "Order value": money(orders.reduce((a, b) => a + b.total, 0)),
+            "In stock": items.reduce((a, b) => a + b.stock, 0),
+          }}
+        />
+      )}
       {(tab === shop || tab === admin) && (
         <>
           <div className={s.row}>
@@ -137,6 +181,7 @@ function Store({ dine }: { dine: boolean }) {
           <div className={s.grid}>
             {visible.map((i) => (
               <article key={i.id}>
+                {tab === shop && <StillLife dine={dine} index={i.id} />}
                 <small>
                   {i.category} / {i.stock} left
                 </small>
@@ -234,7 +279,10 @@ function Store({ dine }: { dine: boolean }) {
               </button>
             </div>
           ) : (
-            <p>Your cart is empty.</p>
+            <>
+              <p>Your cart is empty.</p>
+              <button onClick={() => go(shop)}>Return to {shop}</button>
+            </>
           )}
         </>
       )}
@@ -263,10 +311,11 @@ function Store({ dine }: { dine: boolean }) {
             )}
           </article>
         ))}
-    </>
+    </div>
   );
 }
 export function Reserve() {
+  const [page, pageTo] = useState("Book a studio");
   const [day, pick] = useSession("day", 1),
     [range, view] = useState("Week"),
     [room, choose] = useState("Studio A"),
@@ -283,94 +332,150 @@ export function Reserve() {
         ? 1 + Math.floor((day - 1) / 7) * 7
         : day;
   return (
-    <>
-      <Stats
-        values={{
-          Confirmed: active.length,
-          Cancelled: bookings.length - active.length,
-          Customers: new Set(active.map((b) => b.guest)).size,
-        }}
-      />
-      <div className={s.row}>
-        <h3>June 2026</h3>
-        <Tabs items={["Day", "Week", "Month"]} value={range} change={view} />
-      </div>
-      <div className={s.row}>
-        <button disabled={day === 1} onClick={() => pick(day - 1)}>
-          ← Earlier
-        </button>
-        <button disabled={day === 30} onClick={() => pick(day + 1)}>
-          Later →
-        </button>
-      </div>
-      <div className={s.calendar}>
-        {Array.from(
-          {
-            length: Math.min(
-              31 - start,
-              range === "Month" ? 30 : range === "Week" ? 7 : 1,
-            ),
-          },
-          (_, i) => start + i,
-        ).map((d) => (
-          <button key={d} aria-pressed={d === day} onClick={() => pick(d)}>
-            {d}
-            {active.some((b) => b.day === d && b.room === room) ? " •" : ""}
-          </button>
-        ))}
-      </div>
-      <div className={s.row}>
-        <Choices
-          label="Resource"
-          items={["Studio A", "Studio B"]}
-          value={room}
-          change={choose}
-        />
-        <Choices
-          label="Customer"
-          items={guests}
-          value={guest}
-          change={select}
+    <div className={t.reserve}>
+      <div className={t.top}>
+        <strong>
+          <Waves /> Willow House
+        </strong>
+        <Tabs
+          items={["Book a studio", "My bookings"]}
+          value={page}
+          change={pageTo}
         />
       </div>
-      <h3>Book a slot · June {day}</h3>
-      <div className={s.row}>
-        {slots.map((time) => (
-          <button
-            key={time}
-            disabled={active.some(
-              (b) => b.day === day && b.room === room && b.time === time,
-            )}
-            onClick={() =>
-              save([{ day, room, guest, time, active: true }, ...bookings])
-            }
-          >
-            {time}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite">
-        {bookings.map((b, i) => (
-          <div className={s.row} key={bookings.length - i}>
-            {b.active ? "Confirmed" : "Cancelled"} · June {b.day} · {b.time} ·{" "}
-            {b.room} · {b.guest}
-            {b.active && (
-              <button
-                onClick={() =>
-                  save(
-                    bookings.map((x) =>
-                      x === b ? { ...b, active: false } : x,
-                    ),
-                  )
-                }
-              >
-                Cancel
+      {page === "Book a studio" ? (
+        <div className={t.booking}>
+          <aside>
+            <Scenery />
+            <div>
+              <small>Private studio hire</small>
+              <h2>{room === "Studio A" ? "Lake room" : "Garden room"}</h2>
+              <p>
+                {room === "Studio A"
+                  ? "A sunlit space overlooking the water. Includes mats and a mirrored wall."
+                  : "A quiet retreat among the trees. Includes bolsters and meditation cushions."}
+              </p>
+              <strong>
+                60 minutes ·{" "}
+                {room === "Studio A" ? "12 guests · $45" : "8 guests · $32"}
+              </strong>
+            </div>
+          </aside>
+          <div className={t.schedule}>
+            <small>Studio reservations / June 2026</small>
+            <h2>Find your time</h2>
+            <Tabs
+              items={["Studio A", "Studio B"]}
+              value={room}
+              change={choose}
+            />
+            <div className={s.row}>
+              <Choices
+                label="Booking for"
+                items={guests}
+                value={guest}
+                change={select}
+              />
+            </div>
+
+            <div className={s.row}>
+              <h3>June 2026</h3>
+              <Tabs
+                items={["Day", "Week", "Month"]}
+                value={range}
+                change={view}
+              />
+            </div>
+            <div className={s.row}>
+              <button disabled={day === 1} onClick={() => pick(day - 1)}>
+                ← Earlier
               </button>
-            )}
+              <button disabled={day === 30} onClick={() => pick(day + 1)}>
+                Later →
+              </button>
+            </div>
+            <div className={s.calendar}>
+              {Array.from(
+                {
+                  length: Math.min(
+                    31 - start,
+                    range === "Month" ? 30 : range === "Week" ? 7 : 1,
+                  ),
+                },
+                (_, i) => start + i,
+              ).map((d) => (
+                <button
+                  key={d}
+                  aria-pressed={d === day}
+                  onClick={() => pick(d)}
+                >
+                  <span>
+                    {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"][(d - 1) % 7]}
+                  </span>
+                  {d}
+                  {active.some((b) => b.day === d && b.room === room)
+                    ? " •"
+                    : ""}
+                </button>
+              ))}
+            </div>
+            <h3>Book a slot · June {day}</h3>
+            <div className={s.row}>
+              {slots.map((time) => (
+                <button
+                  key={time}
+                  disabled={active.some(
+                    (b) => b.day === day && b.room === room && b.time === time,
+                  )}
+                  onClick={() => {
+                    save([
+                      { day, room, guest, time, active: true },
+                      ...bookings,
+                    ]);
+                    pageTo("My bookings");
+                  }}
+                >
+                  {time}
+                </button>
+              ))}
+            </div>
+            <p>Choose an available time to confirm your reservation.</p>
           </div>
-        ))}
-      </div>
-    </>
+        </div>
+      ) : (
+        <div className={t.history}>
+          <h2>My bookings</h2>
+          <Stats
+            values={{
+              Confirmed: active.length,
+              Cancelled: bookings.length - active.length,
+              Customers: new Set(active.map((b) => b.guest)).size,
+            }}
+          />
+          <div aria-live="polite">
+            {bookings.map((b, i) => (
+              <div className={s.row} key={bookings.length - i}>
+                {b.active ? "Confirmed" : "Cancelled"} · June {b.day} · {b.time}{" "}
+                · {b.room} · {b.guest}
+                {b.active && (
+                  <button
+                    onClick={() =>
+                      save(
+                        bookings.map((x) =>
+                          x === b ? { ...b, active: false } : x,
+                        ),
+                      )
+                    }
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 export function Mobile() {
@@ -379,53 +484,63 @@ export function Mobile() {
     [profile, set] = useSession("profile", guests[0]),
     [bookings, book] = useSession<string[]>("bookings", []);
   return (
-    <div className={large ? s.full : s.phone}>
-      <div className={s.row}>
-        <small>STUDIO / CONCEPT</small>
-        <button onClick={() => expand(!large)}>
-          {large ? "Exit fullscreen" : "Fullscreen"}
-        </button>
-      </div>
-      <h3>Welcome, {profile}</h3>
-      <p>{bookings.length} upcoming classes</p>
-      <Tabs
-        items={["Home", "Browse", "Profile", "Alerts"]}
-        value={tab}
-        change={go}
-      />
-      {tab === "Profile" ? (
-        <Choices
-          value={profile}
-          change={set}
-          items={guests}
-          label="Demo profile"
+    <div className={t.mobile}>
+      <div className={large ? s.full : s.phone}>
+        <div className={s.row}>
+          <strong>
+            <AudioLines /> PULSE CLUB
+          </strong>
+          <button onClick={() => expand(!large)}>
+            {large ? "Exit fullscreen" : "Fullscreen"}
+          </button>
+        </div>
+        <div className={t.fit}>
+          <small>Today’s movement</small>
+          <h3>Welcome, {profile}</h3>
+          <progress max={3} value={bookings.length} />
+        </div>
+        <p>{bookings.length} upcoming classes</p>
+        <Tabs
+          items={["Home", "Browse", "Profile", "Alerts"]}
+          value={tab}
+          change={go}
         />
-      ) : tab === "Browse" ? (
-        ["08:30 · Pilates", "12:00 · Movement", "16:00 · Balance"].map((x) => (
-          <article key={x}>
-            <h3>{x}</h3>
-            <button
-              disabled={bookings.includes(x)}
-              onClick={() => book([...bookings, x])}
-            >
-              {bookings.includes(x) ? "Confirmed" : "Book class"}
-            </button>
-          </article>
-        ))
-      ) : bookings.length ? (
-        bookings.map((x) => (
-          <p key={x}>
-            {tab === "Alerts" ? "Booking confirmed · " : ""}
-            {x}
+        {tab === "Profile" ? (
+          <Choices
+            value={profile}
+            change={set}
+            items={guests}
+            label="Demo profile"
+          />
+        ) : tab === "Browse" ? (
+          ["08:30 · Pilates", "12:00 · Movement", "16:00 · Balance"].map(
+            (x) => (
+              <article key={x}>
+                <h3>{x}</h3>
+                <button
+                  disabled={bookings.includes(x)}
+                  onClick={() => book([...bookings, x])}
+                >
+                  {bookings.includes(x) ? "Confirmed" : "Book class"}
+                </button>
+              </article>
+            ),
+          )
+        ) : bookings.length ? (
+          bookings.map((x) => (
+            <p key={x}>
+              {tab === "Alerts" ? "Booking confirmed · " : ""}
+              {x}
+            </p>
+          ))
+        ) : (
+          <p>
+            {tab === "Home"
+              ? "Browse classes to plan your day."
+              : "No alerts yet."}
           </p>
-        ))
-      ) : (
-        <p>
-          {tab === "Home"
-            ? "Browse classes to plan your day."
-            : "No alerts yet."}
-        </p>
-      )}
+        )}
+      </div>
     </div>
   );
 }

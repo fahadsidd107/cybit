@@ -1,35 +1,8 @@
 import Link from "next/link";
 import { labs, slugFor } from "./catalog";
 import s from "./labs.module.css";
-import {
-  ShoppingBag,
-  CalendarDays,
-  Boxes,
-  Users,
-  House,
-  ChartColumn,
-  Workflow,
-  Smartphone,
-  Blocks,
-  Utensils,
-  Truck,
-  Headphones,
-  ArrowUpRight,
-} from "lucide-react";
-const icons = [
-  ShoppingBag,
-  CalendarDays,
-  Boxes,
-  Users,
-  House,
-  ChartColumn,
-  Workflow,
-  Smartphone,
-  Blocks,
-  Utensils,
-  Truck,
-  Headphones,
-];
+import Image from "next/image";
+import {ArrowUpRight} from "lucide-react";
 export const metadata = {
   title: "CYBIT Labs — Interactive concept applications",
   description:
@@ -47,8 +20,7 @@ export default function Labs() {
         fictional. Changes stay in this tab.
       </p>
       <div className={s.index}>
-        {labs.map((lab, i) => {
-          const Icon = icons[i];
+        {labs.map((lab) => {
           return (
             <Link
               key={lab[0]}
@@ -56,10 +28,7 @@ export default function Labs() {
               className={s.link}
             >
               <div className={s.preview}>
-                <div>
-                  <small>CYBIT / {String(i + 1).padStart(2, "0")}</small>
-                  <Icon size={50} strokeWidth={1.3} />
-                </div>
+                <Image src={"/lab-previews/"+lab[0]+".webp"} alt="" width={840} height={490} unoptimized />
               </div>
               <div>
                 <h2>

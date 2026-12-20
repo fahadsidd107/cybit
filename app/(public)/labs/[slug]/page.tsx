@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { labs, slugFor } from "../catalog";
 import Simulator from "../Simulator";
@@ -18,24 +17,8 @@ export function generateStaticParams() {
 export default async function Detail(props: Props) {
   const lab = await resolve(props);
   return (
-    <main className={s.root}>
-      <Link href="/labs">← All Labs</Link>
-      <h1>
-        CYBIT <span>{lab[0]}</span>
-      </h1>
-      <p>{lab[2]}</p>
+    <main className={s.product} data-product={lab[0]}>
       <Simulator key={lab[0]} name={lab[0]} />
-      <div className={s.row}>
-        <Link
-          className={s.primary}
-          href={
-            "/start-project?service=" + encodeURIComponent("CYBIT " + lab[0])
-          }
-        >
-          Request a similar project ↗
-        </Link>
-        <Link href="/services">Explore services →</Link>
-      </div>
     </main>
   );
 }

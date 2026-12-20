@@ -240,7 +240,7 @@
   z-index: 1;
 }
 .eyebrow,
-.publicSite small {
+.publicSite small:not(:where([data-product] *)) {
   font: 550 12px/1.5 var(--mono);
   letter-spacing: 0.105em;
   text-transform: uppercase;
@@ -257,14 +257,14 @@
   background: var(--orange);
   box-shadow: 0 0 10px #ff7a1850;
 }
-.publicSite :is(h1, h2, h3) {
+.publicSite :is(h1, h2, h3):not(:where([data-product] *)) {
   font-family: var(--display);
   font-weight: 680;
   letter-spacing: -0.052em;
   line-height: 1.04;
   text-wrap: balance;
 }
-.publicSite h1 {
+.publicSite h1:not(:where([data-product] *)) {
   font-size: clamp(44px, 6.4vw, 112px);
   margin: 0 0 26px;
   line-height: 0.998;
@@ -272,27 +272,27 @@
     0 3px 0 #85829246,
     0 8px 24px #0002;
 }
-.publicSite h1 em {
+.publicSite h1 em:not(:where([data-product] *)) {
   font-style: normal;
   background: linear-gradient(103deg, #a855f7 4%, #d16ad0 43%, #ff7a18 89%);
   background-clip: text;
   color: transparent;
   text-shadow: none;
 }
-[data-theme="light"] h1 em {
+[data-theme="light"] h1 em:not(:where([data-product] *)) {
   background-image: linear-gradient(105deg, #7623bd, #b43a8e, #b44405);
 }
-.publicSite h2 {
+.publicSite h2:not(:where([data-product] *)) {
   font-size: clamp(34px, 4vw, 68px);
   margin-block: 18px 30px;
 }
-.publicSite h3 {
+.publicSite h3:not(:where([data-product] *)) {
   font-size: clamp(22px, 2vw, 34px);
   line-height: 1.14;
   letter-spacing: -0.035em;
   margin: 20px 0 12px;
 }
-.publicSite p {
+.publicSite p:not(:where([data-product] *)) {
   color: var(--muted);
   max-width: 65ch;
   line-height: 1.7;
