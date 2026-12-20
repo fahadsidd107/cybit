@@ -1,0 +1,937 @@
+{
+  "/work/cybit-dine": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-desk": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-logistics": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-chain": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-mobile": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-flow": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-property": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-analytics": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-crm": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-erp": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-reserve": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work/cybit-commerce": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/mcp": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/gemini": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/openai": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/solidity": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/blockchain": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/gsap": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/glsl": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/motion": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/webgl": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/sentry": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/opentelemetry": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/mimir": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/tempo": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/loki": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/grafana": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/prometheus": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/react-testing-library": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/vitest": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/jest": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/playwright": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/sanity": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/wordpress": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/woocommerce": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/shopify": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/terraform": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/linux": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/jenkins": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/gcp": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/gitlab": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/aws": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/kubernetes": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/microservices": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/rabbitmq": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/webhooks": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/kafka": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/websockets": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/grpc": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/graphql": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/rest": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/redis": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/firebase": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/mysql": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/mongodb": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/pwa": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/react-native": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/fastapi": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/flask": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/django": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/python": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/rust": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/gin": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/go": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/spring-boot": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/java": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/nestjs": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/express": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/zustand": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/redux": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/tailwind-css": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/astro": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/svelte": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/nuxt": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/angular": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/vue": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/github-actions": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/css": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/html": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/javascript": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/payload": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/three-js": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/docker": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/postgresql": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/typescript": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/node-js": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/next-js": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/agencies": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies/react": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/enterprises": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/smes": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/startups": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/beauty": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/fitness-and-wellness": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/tourism": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/construction": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/manufacturing": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/professional-services": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/fintech": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/education": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/logistics-and-transport": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/real-estate": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/retail-and-e-commerce": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/restaurants": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/hospitality": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries/healthcare": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/modernization": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/reporting-and-workflow-automation": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/subscriptions": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/logistics": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/learning": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/property": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/documents": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/marketplaces": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/payments": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/customer-portals": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/dashboards": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/employee-management": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/customer-relationships": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/inventory": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/hotel-reservations": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/restaurant-ordering": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/booking": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions/appointments": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/consulting-and-outsourcing": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/digital-marketing-technology": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/domain-and-hosting": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/technical-seo-and-performance": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/maintenance": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/bug-fixing": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/quality-assurance": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/ui-and-ux": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/cloud-and-devops": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/saas-and-mvp": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/blockchain-and-web3": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/ai-and-automation": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/api-integrations": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/e-commerce": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/wordpress": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/shopify": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/crm": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/erp": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/enterprise-software": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/mobile": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/full-stack-development": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/backend-engineering": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/frontend-engineering": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services/website-development": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/book-meeting": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/website-review": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/start-project": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/contact": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/careers": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-desk": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-logistics": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-dine": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-chain": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-mobile": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-flow": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-analytics": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-crm": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-property": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-erp": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-reserve": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs/cybit-commerce": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/labs": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/legal": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/cookie-policy": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/terms-of-service": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/privacy-policy": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/status": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/digital-assessment": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/faq": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/insights": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solution-finder": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/project-estimator": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/pricing": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/engagement-models": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/process": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/about": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/team": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/work": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/industries": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/technologies": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/solutions": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/services": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  },
+  "/": {
+    "status": 200,
+    "h1": true,
+    "error": false
+  }
+}

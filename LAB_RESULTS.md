@@ -32,3 +32,7 @@ The initial integrated request returned HTTP 500 because a shared font import co
 Exercise each individual form field, alternate branches, persisted state after refresh, denied browser storage, light theme, assistive technology and browser engines beyond Chrome. A reset announcement alone does not establish that every nested state value was restored. The property gallery uses schematic plans and elevations. Workflow connections use a constrained three-step sequence. No Labs metadata changes through Studio have been verified.
 
 The longer integrated retry was stopped to reduce CPU contention while other app verification ran. No full integrated pass is claimed. Next, run the script against the stable production server. The isolated checks preceded the final Chain network illustration and filtered-selection fix, which still need a browser retest.
+
+## Checkpoint 01 · integrated rerun
+
+The production server completed all twelve exercises above at 1280 and 375 pixels, including reset, no horizontal document overflow and zero uncaught page exceptions. This supersedes the earlier development timeout. See [screenshots](evidence/labs). Other per-feature checks in the master ledger remain open.

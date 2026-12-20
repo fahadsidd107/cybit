@@ -318,7 +318,7 @@
   border-block: 1px solid var(--line);
   height: 84px;
   background: color-mix(in srgb, var(--bg) 83%, transparent);
-  padding-inline: 3vw;
+  padding-inline: 3vw max(86px, 3vw);
   gap: 15px;
 }
 .rail {
@@ -348,7 +348,8 @@
     transform: translateX(-50%);
   }
 }
-.ticker:is(:hover, :focus-within, .paused) .rail > div {
+.rail:is(:hover, :focus-within) > div,
+.ticker.paused .rail > div {
   animation-play-state: paused;
 }
 .band {
