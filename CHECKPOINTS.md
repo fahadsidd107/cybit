@@ -25,6 +25,13 @@ Open [the homepage](http://127.0.0.1:3117/) when Ready appears. If it reports th
 ## Review gate
 
 - [ ] **Your review of Checkpoint 01.** Report the step number and what you want changed, or approve moving on.
-- [ ] **Checkpoint 02 — guided Studio and client testing.** Prepare safe first-time access, test publishing changes in Studio and verify the corresponding portal screens. Start after review.
+- [x] **Checkpoint 02 — guided Studio and client testing.** See below.
 
 See [test evidence](TEST_RESULTS.md) and [remaining work](DEVELOPMENT_PROGRESS.md). No emails are delivered, no payment is taken and nothing is publicly deployed.
+
+## Checkpoint 02 · Ready for review
+
+- [x] **02.1** Move slowly and quickly across the [homepage](http://127.0.0.1:3117/) and [Services](http://127.0.0.1:3117/services). Look for illuminated pins, branching currents and fading trails. Compare [rest](evidence/motherboard/rest.png) with [activation](evidence/motherboard/activated.png).
+- [x] **02.2** Check both themes, mobile scrolling, reduced motion and opt-in sound. See [measurements](TEST_RESULTS.md).
+- [x] **02.3** Set up Studio with `npm run studio:setup`. Follow [the walkthrough](ADMIN_GUIDE.md) to check publication and client project visibility. Test accounts have been removed.
+- [ ] Founder review of Checkpoint 02. Next checkpoint covers broader role and private file permissions.

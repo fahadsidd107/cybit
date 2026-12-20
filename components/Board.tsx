@@ -20,7 +20,7 @@ type Pulse = {
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
-const cell = 96;
+const cell = 55;
 
 function circuit(width: number, height: number) {
   let seed = 7193;
@@ -32,11 +32,11 @@ function circuit(width: number, height: number) {
   for (let row = 0; row < Math.ceil(height / cell) + 3; row++) {
     for (let col = 0; col < columns; col++) {
       const n: Junction = {
-        x: (col - 0.65) * cell + Math.round(rand() * 54),
-        y: (row - 0.65) * cell + Math.round(rand() * 54),
+        x: (col - 0.65) * cell + Math.round(rand() * 27),
+        y: (row - 0.65) * cell + Math.round(rand() * 27),
         links: [],
         // Staggered packages leave routing space and keep even the corners live.
-        chip: (col + 2 * row) % 4 === 0 ? Math.round(rand() * 12) + 19 : 0,
+        chip: rand() < 0.235 ? 12 + Math.round(rand() ** 1.7 * 14) : 0,
         heat: 0,
         warm: false,
       };
@@ -86,17 +86,24 @@ function packageAt(
   ctx.save();
   ctx.translate(x, y);
   ctx.strokeStyle = color;
-  ctx.lineWidth = active ? 1.5 : 1;
+  ctx.lineWidth = active ? 1 : 0.8;
   if (!size) {
     ctx.beginPath();
-    ctx.arc(0, 0, 2.4, 0, Math.PI * 2);
+    ctx.arc(0, 0, 1.45, 0, Math.PI * 2);
     ctx.stroke();
     if (active) {
       ctx.fillStyle = color;
       ctx.fill();
     }
   } else {
-    ctx.fillStyle = light ? "#faf8ff" : "#100d17";
+    const r = size / 2;
+    const metal = ctx.createLinearGradient(-r, -r, r, r);
+    metal.addColorStop(0, light ? "#f5f0ff" : "#594f63");
+    metal.addColorStop(0.24, light ? "#e4ddee" : "#211e29");
+    metal.addColorStop(1, light ? "#d2c8dc" : "#07060b");
+    ctx.fillStyle = metal;
+    ctx.fillRect(-r + 1, -r + 2, size, size);
+    ctx.fillStyle = metal;
     ctx.fillRect(-size / 2, -size / 2, size, size);
     ctx.strokeRect(-size / 2, -size / 2, size, size);
     // Let the housing cast the bloom once. Pins stay crisp at small sizes.
@@ -105,14 +112,14 @@ function packageAt(
       ctx.fillStyle = warm ? "#ff7a1870" : "#9333ea99";
       ctx.fillRect(-size / 2 + 3, -size / 2 + 3, size - 6, size - 6);
       ctx.fillStyle = warm ? "#ff9a3d" : "#c084fc";
-      for (let j = -size / 2 + 7; j < size / 2 - 5; j += 3)
-        ctx.fillRect(j, -size / 2 + 7, 1, size - 14);
+      for (let j = -size / 2 + 5; j < size / 2 - 5; j += 3)
+        ctx.fillRect(j, -size / 2 + 5, 1, size - 10);
     }
     ctx.strokeRect(-size / 2 + 4, -size / 2 + 4, size - 8, size - 8);
     ctx.fillStyle = color;
     for (let i = 0; i < 4; i++) {
-      for (let j = 3; j < size - 1; j += 3.5)
-        ctx.fillRect(-size / 2 + j, size / 2 + 1, 1.5, 4);
+      for (let j = 3; j < size - 1; j += 3)
+        ctx.fillRect(-size / 2 + j, size / 2 + 1, 1.15, 4 + (i % 2));
       ctx.rotate(Math.PI / 2);
     }
     ctx.fillRect(-size / 2 + 6, -size / 2 + 6, 2, 2);
@@ -169,7 +176,7 @@ function reflections(canvas: HTMLCanvasElement) {
   compile(
     gl.FRAGMENT_SHADER,
     `#version 300 es
-    precision mediump float;
+    precision highp float;
     uniform sampler2D copper,protection;
     uniform vec4 pointer;
     uniform vec2 size;
@@ -182,7 +189,10 @@ function reflections(canvas: HTMLCanvasElement) {
       vec2 p=uv*size;
       float radius=(1.-smoothstep(8.,reach,distance(pointer.xy,p)))*pointer.z;
       float wave=pow(.5+.5*cos(p.x*.018+p.y*.012-pointer.w),8.);
-      float intensity=.085+.035*wave+radius*(.55+.28*wave);
+      vec2 drift=clamp((pointer.xy/size-.5)*5.,-2.,2.)*pointer.z;
+      float buried=texture(copper,uv*1.41+(.037+drift/size)).a;
+      trace.a=max(trace.a,buried*(.14+.15*radius));
+      float intensity=.044+.019*wave+radius*(.68+.25*wave);
       vec3 color=mix(trace.rgb,vec3(.753,.518,.988),radius*(1.-light));
       float luminance=dot(color,vec3(.2126,.7152,.0722));
       float dazzle=mix(luminance,1.-luminance,light)*intensity;
@@ -316,16 +326,23 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
     copper.strokeStyle = light ? "#694093" : "#9866d5";
     graph.edges.forEach(({ points }, i) => {
       const vertical = points[0].x === points[1].x;
-      for (let lane = 0; lane < 1 + (i % 4); lane++) {
-        copper.globalAlpha = lane ? 0.5 : 0.95;
+      for (let lane = 0; lane < 2 + (i % 3); lane++) {
+        copper.lineWidth = lane ? 0.72 : 1;
+        copper.globalAlpha = lane ? 0.66 : 0.95;
         copper.beginPath();
         points.forEach(({ x, y }) =>
           copper.lineTo(
-            x + (vertical ? lane * 4 : 0),
-            y + (vertical ? 0 : lane * 4),
+            x + (vertical ? lane * 2.8 : 0),
+            y + (vertical ? 0 : lane * 2.8),
           ),
         );
         copper.stroke();
+        if (lane === 1 && i % 3 === 0) {
+          const a = points[1];
+          copper.fillStyle = light ? "#6d28d9" : "#c084fc";
+          copper.fillRect(a.x + 2, a.y + 2, vertical ? 2 : 5, vertical ? 5 : 2);
+          copper.fillRect(a.x + 5, a.y + 5, vertical ? 2 : 5, vertical ? 5 : 2);
+        }
       }
     });
     copper.globalAlpha = 1;
@@ -402,7 +419,7 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
         pulses.push({
           path,
           distance: 0,
-          hops: 3,
+          hops: interactive ? 5 : 2,
           warm: i % 2 ? !warm : warm,
           strength,
           interactive,
@@ -426,7 +443,7 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
     pointer.x += (aim.x - pointer.x) * Math.min(1, dt * 16);
     pointer.y += (aim.y - pointer.y) * Math.min(1, dt * 16);
     ctx!.clearRect(0, 0, width, height);
-    ctx!.globalAlpha = light ? 0.09 : 0.105;
+    ctx!.globalAlpha = light ? 0.065 : 0.052;
     if (gpu)
       gpu.draw(
         pointer,
@@ -441,17 +458,18 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
     if (activity > 0.015) {
       const { x, y } = pointer;
       const g = ctx!.createRadialGradient(x, y, 0, x, y, radius);
-      g.addColorStop(0, light ? "#9333ea20" : "#9333ea27");
+      g.addColorStop(0, light ? "#9333ea0b" : "#9333ea0b");
       g.addColorStop(1, "#9333ea00");
       ctx!.globalAlpha = activity;
       ctx!.fillStyle = g;
       ctx!.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+      const sources: Junction[] = [];
       const row = Math.floor(y / cell),
         col = Math.floor(x / cell);
       let closest: Junction | undefined,
         near = Infinity;
-      for (let j = row - 2; j <= row + 3; j++)
-        for (let i = col - 2; i <= col + 3; i++) {
+      for (let j = row - 4; j <= row + 5; j++)
+        for (let i = col - 4; i <= col + 5; i++) {
           const n = graph.nodes[j * graph.columns + i];
           if (!n) continue;
           const d = distance(pointer, n);
@@ -460,8 +478,9 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
             near = d;
           }
           if (d >= radius) continue;
+          if (n.chip && d < radius * 0.54 && n.links.length) sources.push(n);
           const gain = (1 - (d / radius) ** 2) ** 2 * activity;
-          ctx!.globalAlpha = gain * 0.83;
+          ctx!.globalAlpha = gain * 0.63;
           ctx!.strokeStyle = light ? "#6d28d9" : "#c084fc";
           for (const e of n.links) {
             ctx!.beginPath();
@@ -470,10 +489,18 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
           }
           if (n.chip) n.heat = Math.max(n.heat, Math.sqrt(gain) * activity);
         }
-      if (closest && active && now - emit > (now - moved < 200 ? 225 : 860)) {
+      if (closest && active && now - emit > (now - moved < 200 ? 185 : 740)) {
         emit = now;
         spawn(closest, ++sequence % 2 === 0, 1, true);
-        window.dispatchEvent(new Event("cybit-pulse"));
+        const fast = distance(pointer, aim) > 34;
+        if (!quiet && sources.length) {
+          const source = sources[sequence % sources.length];
+          if (source !== closest) spawn(source, sequence % 2 !== 0, 0.92, true);
+          if (fast && sources.length > 2)
+            spawn(sources[(sequence + 2) % sources.length], true, 0.84, true);
+        }
+        if (closest.links.length)
+          window.dispatchEvent(new Event("cybit-pulse"));
       }
     }
     if (!quiet && now - ambient > 2100) {
@@ -494,9 +521,11 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
       const next: Pulse[] = [];
       for (const p of pulses) {
         const { path, warm, strength } = p;
-        p.distance += dt * 246;
+        const speed = 187 + (Math.abs(path.from.x * 7 + path.from.y * 3) % 85);
+        const length = 36 + speed * 0.1 + (path.length % 18);
+        p.distance += dt * speed;
         const color = warm ? "#ff7a18" : "#a855f7";
-        const tail = Math.max(0, p.distance - 54);
+        const tail = Math.max(0, p.distance - length);
         const head = Math.min(path.length, p.distance);
         const tip = sample(path, head);
         if (head > tail) {
@@ -524,9 +553,11 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
           ctx!.lineTo(tip.x, tip.y);
           ctx!.strokeStyle = gradient;
           ctx!.shadowColor = color;
-          ctx!.shadowBlur = 10 * dpr;
-          ctx!.lineWidth = 2.35;
-          ctx!.globalAlpha = strength * clamp((path.length - tail) / 54);
+          ctx!.shadowBlur = 3 * dpr;
+          ctx!.lineWidth = 1.55;
+          ctx!.globalAlpha =
+            strength *
+            clamp((path.length - tail) / Math.min(length, path.length));
           ctx!.stroke();
           ctx!.shadowBlur = 0;
         }
@@ -543,14 +574,15 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
               ? "#ffe9b8"
               : "#ebd3ff";
           ctx!.beginPath();
-          ctx!.arc(tip.x, tip.y, 2.1, 0, 7);
+          if (strength > 0.86 && !light) ctx!.fillStyle = "#fff";
+          ctx!.arc(tip.x, tip.y, 1.55, 0, 7);
           ctx!.fill();
         } else if (p.hops >= 0) {
           path.to.heat = Math.max(strength, path.to.heat);
           path.to.warm = warm;
           if (p.hops > 0) {
             const options = path.to.links.filter((e) => e.to !== path.from);
-            const fanout = p.hops === 3 ? 2 : 1;
+            const fanout = p.hops === 5 || (path.to.chip && p.hops > 1) ? 2 : 1;
             for (let k = 0; k < Math.min(options.length, fanout); k++) {
               if (next.length < 55) {
                 if (k && p.interactive) branches++;
@@ -558,7 +590,7 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
                   path: options[(sequence + k) % options.length],
                   distance: p.distance - path.length,
                   hops: p.hops - 1,
-                  strength: strength * 0.81,
+                  strength: strength * 0.84,
                   warm: k ? !warm : warm,
                   interactive: p.interactive,
                 });
@@ -567,7 +599,7 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
           }
           p.hops = -1;
         }
-        if (p.distance < path.length + 54) next.push(p);
+        if (p.distance < path.length + length) next.push(p);
       }
       pulses = next;
     } else pulses = [];
@@ -583,7 +615,7 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
       )
         hotChips++;
       ctx!.globalAlpha = clamp(n.heat);
-      ctx!.shadowBlur = (n.chip ? 14 : 5) * dpr;
+      ctx!.shadowBlur = (n.chip ? 6 : 2) * dpr;
       ctx!.shadowColor = n.warm ? "#ff7a18" : "#a855f7";
       packageAt(ctx!, n, light, true);
       n.heat *= Math.exp(-dt * 2.7);

@@ -2,7 +2,7 @@ const {chromium}=require(process.cwd()+'/node_modules/playwright')
 const fs=require('fs')
 ;(async()=>{
  const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
- const dir='evidence/signature/final/'
+ const dir='evidence/motherboard/'
  fs.mkdirSync(dir,{recursive:true})
  const p=await b.newPage({viewport:{width:1366,height:850},hasTouch:true,recordVideo:{dir,size:{width:1092,height:680}}})
  const results={browser:b.version(),issues:[],checks:{}}
@@ -18,14 +18,14 @@ const fs=require('fs')
  report('home',(await p.goto(process.env.CYBIT_URL||'http://127.0.0.1:3117/',{timeout:90000,waitUntil:'domcontentloaded'})).status())
  await p.locator('[data-circuit]').waitFor({timeout:30000})
  await p.locator('[data-ready=true]').waitFor({timeout:110000});await wait(650);await shot('rest')
- await p.mouse.move(648,482);await wait(550);await shot('activated')
+ await p.mouse.move(630,430,{steps:10});await wait(550);await shot('activated')
  await wait(1100);await shot('stationary')
  for(const [x,y] of [[35,203],[641,166],[45,545],[901,410],[150,461]])await p.mouse.move(x,y,{steps:2})
  await wait(450);await shot('text')
  await p.mouse.move(1020,380,{steps:5});await wait(800);await shot('hover-core')
  await p.setViewportSize({width:390,height:844});await wait(600);await shot('mobile-gpu')
  await p.setViewportSize({width:1366,height:850});await wait(300)
- await p.evaluate(()=>document.documentElement.dispatchEvent(new PointerEvent('pointerleave')));await wait(2650);await shot('exit')
+ await p.evaluate(()=>document.documentElement.dispatchEvent(new PointerEvent('pointerleave')));await wait(3100);await shot('exit')
  for(const name of ['Create','Repair','Evolve','Blueprint']){
  const btn=p.getByRole('group',{name:'Engineering Core'}).getByRole('button',{name,exact:true})
  await btn.click();await wait(name==='Create'?1450:450);report(name+' pressed',await btn.getAttribute('aria-pressed'));await shot(name)

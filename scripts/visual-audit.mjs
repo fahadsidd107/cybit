@@ -42,6 +42,7 @@ try{
  console.log(data.contrast.at(-1));await save()
  }}
  await p.getByRole('button',{name:'Toggle theme'}).click()
+ await p.waitForTimeout(500) // Allow the existing 220 ms theme transitions to settle.
  const axe=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()
  data.axe=axe.violations.map(v=>[v.id,v.nodes.slice(0,6).map(n=>n.target)])
  console.log('axe',data.axe)

@@ -1,9 +1,5 @@
 # Development progress
 
-**Checkpoint 01 is runnable and paused for founder review.** Start with [CHECKPOINTS.md](CHECKPOINTS.md). All eight listed checks passed. The full platform is incomplete.
+Checkpoint 02 is ready for founder testing. Run `npm run preview` and see [CHECKPOINTS.md](CHECKPOINTS.md) and [ADMIN_GUIDE.md](ADMIN_GUIDE.md). The shared motherboard now uses denser routing, miniature packages, multiple emitters and finer trails. The existing Core, navigation, sound controls and backend remain in place. Studio bootstrap, draft publication and client isolation were exercised with disposable fixtures. See [TEST_RESULTS.md](TEST_RESULTS.md) for measurements and limitations.
 
-The earlier portal JSX, font import and build failures were resolved. The revised Core displays six layers, wireframe internals and additional control clearance. The ticker no longer overlaps chat and resumes while its play button retains focus. [TEST_RESULTS.md](TEST_RESULTS.md) records the verified scope and [MASTER_CHECKLIST.md](MASTER_CHECKLIST.md) tracks remaining tasks.
-
-The site uses Next.js, Payload and the existing local PostgreSQL 17 cluster. See DEPLOYMENT.md for the Docker alternative. The current local preview uses .env.local. No production service is configured. Studio and client test users were temporary. First-time account onboarding, full publishing controls, CRM and proposal workflows, portal and hiring coverage, notifications, security remediation and deployment readiness remain open.
-
-**Next action after review** — address feedback by checkpoint number, then start Checkpoint 02 with 02.007, secure first administrator bootstrap and a repeatable, isolated Studio and portal walkthrough. Stop at each runnable checkpoint for review. Do not mark an entire phase done from a single smoke test.
+Next after review is 02.008, broader role and private attachment access checks. Remaining work includes the full CMS, CRM workflows, proposals, portal and recruitment coverage, notification delivery, dependency remediation and deployment. The local cluster uses port 55438. No production service has been configured.

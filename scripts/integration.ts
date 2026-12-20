@@ -23,8 +23,17 @@ await assert.rejects(p.find({collection:'leads',overrideAccess:false}))
 console.log('Anonymous lead and direct client collection denial OK')
 const page=await create('pages',{title:'QA',slug:key,_status:'draft'})
 const visible=async()=> (await p.find({collection:'pages',overrideAccess:false,where:{slug:{equals:key}}})).totalDocs
+const preview = async () => {
+ const response = await fetch('http://127.0.0.1:3117/'+key)
+ return (await response.text()).includes('<h1>QA</h1>')
+}
 assert.equal(await visible(),0)
+if(process.env.VERIFY_PREVIEW==='1') assert.equal(await preview(),false)
 await p.update({collection:'pages',id:page.id,data:{_status:'published'},overrideAccess:false,user:{...user,collection:'admins'}})
 assert.equal(await visible(),1)
+if(process.env.VERIFY_PREVIEW==='1'){
+ assert.equal(await preview(),true)
+ console.log('Published page visible on the running site without rebuilding')
+}
 console.log('Draft denial and published read OK')
 }finally{for(const remove of cleanup)await remove();await p.destroy()}

@@ -31,7 +31,7 @@ Depends on 01 · Persistent CRUD and secure login verified.
 - [ ] 02.004 Verify globals
 - [x] 02.005 Verify types
 - [x] 02.006 Verify migrations
-- [ ] 02.007 Verify admin bootstrap
+- [x] 02.007 Verify admin bootstrap
 - [ ] 02.008 Verify access controls
 
 ## 03 Brand and design system · §3
@@ -642,3 +642,11 @@ Depends on 31 · Repository runnable and actual completion status clear.
 - [x] V.17 Record visual verification evidence.
 - [x] V.18 Run relevant automated tests.
 - [x] V.19 Update DEVELOPMENT_PROGRESS.md.
+
+## Checkpoint 02 · Living motherboard refinement
+- [x] M01 Smaller packages, finer routing, parallel buses and shaded pins
+- [x] M02 Local reveal, sharp trails, secondary chip emissions and decay
+- [x] M03 Desktop and touch, reduced motion, fallback and navigation
+- [x] M04 Contrast samples and opt-in sound checks
+- [x] M05 Record real Chrome motion and before/after screenshots
+- [x] M06 Resume Studio bootstrap and client walkthrough

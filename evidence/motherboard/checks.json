@@ -1,0 +1,323 @@
+{
+  "browser": "158.0.8127.108",
+  "issues": [
+    "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "THREE.WebGLRenderer: WEBGL_lose_context extension not supported."
+  ],
+  "checks": {
+    "home": 200,
+    "rest": {
+      "board": {
+        "circuit": "",
+        "branches": "0",
+        "hotChips": "0",
+        "currents": "0",
+        "protection": "0.000",
+        "zones": "15"
+      },
+      "pulses": 0,
+      "gradientSignatures": {
+        "6:64": 1
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "activated": {
+      "board": {
+        "circuit": "",
+        "branches": "24",
+        "hotChips": "14",
+        "currents": "63",
+        "protection": "0.413",
+        "zones": "15"
+      },
+      "pulses": 3,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 21
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "stationary": {
+      "board": {
+        "circuit": "",
+        "branches": "38",
+        "hotChips": "9",
+        "currents": "19",
+        "protection": "0.413",
+        "zones": "15"
+      },
+      "pulses": 5,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 59
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "text": {
+      "board": {
+        "circuit": "",
+        "branches": "61",
+        "hotChips": "16",
+        "currents": "62",
+        "protection": "0.335",
+        "zones": "15"
+      },
+      "pulses": 7,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 82
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "hover-core": {
+      "board": {
+        "circuit": "",
+        "branches": "61",
+        "hotChips": "11",
+        "currents": "0",
+        "protection": "0.220",
+        "zones": "15"
+      },
+      "pulses": 10,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 112
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "mobile-gpu": {
+      "board": {
+        "circuit": "",
+        "branches": "61",
+        "hotChips": "0",
+        "currents": "0",
+        "protection": "0.083",
+        "zones": "16"
+      },
+      "pulses": 10,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 130
+      },
+      "width": 390,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "exit": {
+      "board": {
+        "circuit": "",
+        "branches": "61",
+        "hotChips": "0",
+        "currents": "0",
+        "protection": "0.000",
+        "zones": "15"
+      },
+      "pulses": 10,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 130
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "Create pressed": "true",
+    "Create": {
+      "board": {
+        "circuit": "",
+        "branches": "79",
+        "hotChips": "5",
+        "currents": "40",
+        "protection": "0.450",
+        "zones": "15"
+      },
+      "pulses": 13,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 178
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "Repair pressed": "true",
+    "Repair": {
+      "board": {
+        "circuit": "",
+        "branches": "89",
+        "hotChips": "3",
+        "currents": "34",
+        "protection": "0.413",
+        "zones": "15"
+      },
+      "pulses": 14,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 197
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "Evolve pressed": "true",
+    "Evolve": {
+      "board": {
+        "circuit": "",
+        "branches": "95",
+        "hotChips": "3",
+        "currents": "59",
+        "protection": "0.382",
+        "zones": "15"
+      },
+      "pulses": 16,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 221
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "Blueprint pressed": "true",
+    "Blueprint": {
+      "board": {
+        "circuit": "",
+        "branches": "100",
+        "hotChips": "6",
+        "currents": "21",
+        "protection": "0.413",
+        "zones": "15"
+      },
+      "pulses": 17,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 243
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "dark"
+    },
+    "light": {
+      "board": {
+        "circuit": "",
+        "branches": "121",
+        "hotChips": "12",
+        "currents": "66",
+        "protection": "0.380",
+        "zones": "15"
+      },
+      "pulses": 19,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 267
+      },
+      "width": 1366,
+      "ready": "true",
+      "theme": "light"
+    },
+    "loss": [
+      true,
+      true
+    ],
+    "fallback": {
+      "board": {
+        "circuit": "",
+        "branches": "132",
+        "hotChips": "6",
+        "currents": "6",
+        "protection": "0.220",
+        "zones": "15"
+      },
+      "pulses": 22,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 294
+      },
+      "width": 1366,
+      "ready": "false",
+      "theme": "light"
+    },
+    "mobile": {
+      "board": {
+        "circuit": "",
+        "branches": "132",
+        "hotChips": "0",
+        "currents": "0",
+        "protection": "0.010",
+        "zones": "16"
+      },
+      "pulses": 22,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 311
+      },
+      "width": 390,
+      "ready": "false",
+      "theme": "dark"
+    },
+    "scroll": {
+      "board": {
+        "circuit": "",
+        "branches": "139",
+        "hotChips": "5",
+        "currents": "24",
+        "protection": "0.406",
+        "zones": "16"
+      },
+      "pulses": 23,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 327
+      },
+      "width": 390,
+      "ready": "false",
+      "theme": "dark"
+    },
+    "reduced": {
+      "board": {
+        "circuit": "",
+        "branches": "140",
+        "hotChips": "3",
+        "currents": "0",
+        "protection": "0.002",
+        "zones": "16"
+      },
+      "pulses": 23,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 329
+      },
+      "width": 390,
+      "ready": "false",
+      "theme": "dark"
+    },
+    "continuity": true,
+    "services": {
+      "board": {
+        "circuit": "",
+        "branches": "167",
+        "hotChips": "16",
+        "currents": "61",
+        "protection": "0.354",
+        "zones": "31"
+      },
+      "pulses": 26,
+      "gradientSignatures": {
+        "6:64": 1,
+        "6:210": 366
+      },
+      "width": 1250,
+      "theme": "dark"
+    }
+  }
+}
