@@ -27,3 +27,11 @@ Docker socket did not respond within two seconds and pg_isready found no respons
 
 ## 03 Standalone Lab products
 Full preview production build, check, lint and Vitest (5/5) passed. Chrome scripts/labs.mjs exercised 12 simulations and reset at two widths. scripts/lab-views.mjs passed all 24 second-view transitions after narrowing an ambiguous Compare selector. scripts/lab-review.mjs checked 1280, 375 and 320 px with no overflow or page/console errors. Inspected both contact sheets in evidence/products. Product interiors suppress Board and assistant.
+
+## 04 Friends demo, local only
+
+- Node 24.24.0, npm ci dry run, lint, check, 5/5 Vitest and npm run build:demo passed. Next reported 192 static generation steps. Outside-repository lockfile warning, repository lockfile used. All 347 distinct exported href values checked, no missing local targets. Output scan passed.
+- Initial smoke selected Reserve and hidden Work ERP links, then timed out. Narrowed selectors to visible Labs navigation. An earlier Python preview also timed out during canvas startup. Replaced with read-only Node preview enforcing the planned response headers.
+- Final npm run test:demo passed in Chrome at 1280 and 375. Inspected both renders. Active canvas reported 10 and 23 currents. Guide topic, Labs → ERP and all five simulated acknowledgements worked at both sizes. One mobile Labs prefetch was cancelled during navigation. No page exceptions, HTTP failures during UI actions, external requests or browser writes to a server observed.
+- Local GET for admin, portal, files and representative APIs returned 404. Seven multipart sample POST probes rejected by GET/HEAD-only server. Verified noindex and CSP response headers. Export has no server handlers or database credentials. This does not establish Vercel HTTP behavior.
+- npm audit previously reported 4 high and 6 moderate findings. Review separately before business launch. GitHub CI, Vercel connection, public access, deployed SHA and repeat deployment remain unverified pending approval.

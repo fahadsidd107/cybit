@@ -1,0 +1,28 @@
+# Business launch review
+
+The friends build needs only static hosting. All provider choices below are suggestions unless the implementation column confirms them. Proposed variable names are placeholders for future code. No provider or paid plan has been activated.
+
+| Feature | Already wired? | Service or provider option | Needed now or later | Environment variable names | Setup steps | Cost or plan considerations | How to test |
+|---|---|---|---|---|---|---|---|
+| Hosting | Static export and Git settings prepared, remote pending | Vercel native GitHub | Now after approval | None | Follow DEMO.md | Personal Hobby limits only. Reassess hosting before commercial use | Signed-out GET and deployment SHA |
+| CMS and database | Payload 3 with postgresAdapter in payload.config.ts, drafts and Studio | Persistent PostgreSQL, separate Node host for full app | Later | DATABASE_URL, PAYLOAD_SECRET, SITE_URL, local POSTGRES_PASSWORD | Separate staging and production DBs, roles and secrets. Disable schema push in production. Generate and review Payload migrations, snapshot, rehearse and migrate once per release. Schedule encrypted backups and restore drills | Approve compute, connections, retention and recovery window | Restore to isolated DB, verify row counts and draft visibility across restart |
+| Contact and quote intake | lib/submit.ts stores leads with CY reference in Studio. Enquiries collection separate | Existing Payload | Later | Same as CMS | Keep request unpriced. Add unique submission key and transactional outbox with lead before returning reference | DB capacity and retention | Retry same sample request, verify one lead and reference under sales role |
+| Staff notification | No transactional notification wired | Resend candidate | Later | Proposed RESEND_API_KEY, MAIL_FROM, CYBIT_INBOX | Verify owned sender domain with DNS SPF and DKIM, set DMARC, restrict key. Worker sends reference to designated inbox after commit, deduplicates by reference and event, records provider ID, backs off and allows failed-job replay without recreating lead | Domain, DNS and mail quotas require review | Mock timeout then success, check one record and no automatic priced PDF |
+| Proposals and quotations | pdf-lib on authorized files route, integer totals in lib/quote.ts | Keep current renderer | Later | CMS variables | Require explicit staff approval and release, audit version and recipient, restrict downloads to released records. Never auto-send a priced quote | CPU and private retention | Check tax, draft denial, approved PDF and cross-tenant 404 |
+| CVs, client files and media | Payload upload directories, PDF signature and size checks for CVs, portal reads local files | Private persistent volume or private S3-compatible adapter. Public media separate | Later | Proposed PRIVATE_BUCKET, STORAGE_REGION and workload identity | Replace filesystem reads together with uploads. Block public ACLs, authorize HR or tenant on every read, scan uploads, encrypt, expire and back up. Generate PDFs on demand or archive privately | Storage, scanning, egress and backups | Deny anonymous, wrong role and other tenant. Check persistence after redeploy |
+| Authentication | Payload admins and clients, lockouts, lib/tenant.ts organization scope | Keep Payload | Later | PAYLOAD_SECRET, SITE_URL | Separate secrets per environment, HTTPS cookies, validate RBAC and recovery before launch | Staff security and recovery email | Test expiry, lockout, tenant isolation and permission matrix 02.008 |
+| Spam | Origin check and process-local request limit | Shared rate limiter if scaled | Later | Proposed RATE_LIMIT_URL | Trust only validated proxy IPs, enforce shared counters and TTL | Counter operations | Replay across instances and reject wrong origins |
+| Meetings | meeting-requests pending confirmation, no calendar sync | Manual staff confirmation | Later | CMS variables | Verify timezone, conflicts and ownership. No calendar credentials needed | Staff time | Submit sample and check pending status, no invitation |
+| Payments | Invoice records and simulated checkout only | None needed | Unbuilt | None | Keep collection off pending separate requirements | Fees and compliance need approval | Check network for absent payment calls |
+| Analytics | No tracking provider wired. Analytics Lab uses fixtures | None needed | Optional | None | Decide consent and retention first | Privacy and event volume | Inspect cookies and network |
+| Error monitoring | React boundary, no external reporting | Host logs first | Later | None | Redact personal data, restrict access and configure alerts | Retention and log volume | Induce staging error and inspect redaction |
+| Chat | Local rule matching in shell.tsx | Keep local | Now | None | Review topic links and sample replies | No AI usage charges | Select a topic and confirm no remote requests |
+
+## Future production checklist
+
+- [ ] Approve business hosting, domain, database, backups, storage and email costs separately. Keep the demo project isolated.
+- [ ] Use a different full-app project from reviewed main with npm run build, migrations and new secrets. Never attach business credentials to demo or previews.
+- [ ] Complete role tests, restore rehearsal, dependency review, privacy and retention review, notification retries and quote release gates.
+- [ ] Validate staging end to end before enabling live intake. Obtain launch approval, configure DNS, monitor and rehearse rollback. Retire the friends URL when no longer needed.
+
+Reference for future sender setup is [Resend domain verification](https://resend.com/docs/dashboard/domains/introduction).

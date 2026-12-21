@@ -1,0 +1,14 @@
+"use client"
+import {useState} from "react"
+import Link from "next/link"
+export default function Sample(){
+ const [done,setDone]=useState(false)
+ return <main className="wrap inner">
+ <div className="eyebrow">Fictional example · DEMO-001</div>
+ <h1>__TITLE__</h1>
+ <p>__EXAMPLE__</p>
+ <p>No personal details, uploads or payments. This sample runs in your browser.</p>
+ <div className="actions"><button className="btn" onClick={()=>setDone(!done)}>{done?"Reset example":"Simulate submission"}</button><Link href="/labs">Explore Labs ↗</Link></div>
+ <p role="status">{done?"Demo only. Nothing was sent.":""}</p>
+ </main>
+}
