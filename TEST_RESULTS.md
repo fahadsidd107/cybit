@@ -35,3 +35,6 @@ Full preview production build, check, lint and Vitest (5/5) passed. Chrome scrip
 - Final npm run test:demo passed in Chrome at 1280 and 375. Inspected both renders. Active canvas reported 10 and 23 currents. Guide topic, Labs → ERP and all five simulated acknowledgements worked at both sizes. One mobile Labs prefetch was cancelled during navigation. No page exceptions, HTTP failures during UI actions, external requests or browser writes to a server observed.
 - Local GET for admin, portal, files and representative APIs returned 404. Seven multipart sample POST probes rejected by GET/HEAD-only server. Verified noindex and CSP response headers. Export has no server handlers or database credentials. This does not establish Vercel HTTP behavior.
 - npm audit previously reported 4 high and 6 moderate findings. Review separately before business launch. GitHub CI, Vercel connection, public access, deployed SHA and repeat deployment remain unverified pending approval.
+
+## 05 Vercel Hobby
+GitHub Actions passed for main 35c4b74. Vercel reported successful deployment for the same SHA. Anonymous GET https://cybit-limited.vercel.app/ returned 200 with noindex and CSP. Sample POST to contact and careers returned 405. Leads and payments API probes returned 404.

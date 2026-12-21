@@ -13,7 +13,7 @@ Only .demo-build/out is hosted. The Next.js 16 webpack production export uses a 
 - Public routes include /, /services, /solutions, /industries, /technologies, /work and catalogue details, /labs and twelve /labs/cybit-* products, /about, /team, /process, /engagement-models, /pricing, /project-estimator, /solution-finder, /digital-assessment, /insights, /faq, /search, /status, /privacy-policy, /cookie-policy, /terms-of-service and /legal.
 - /contact, /start-project, /careers, /book-meeting and /website-review use fixed fictional scenarios and a local acknowledgement. Sample prices are illustrative. Lab changes and preferences can use browser storage. Use invented details only.
 - /admin, /portal, /api and /files are absent. No live CMS, real leads, applications, private PDFs or checkout. Recheck the allowlist and rendered output whenever updating source. The build stops on unmatched overrides or forbidden output.
-- Stable and preview URLs are unassigned. Use only the default project .vercel.app alias for friends. No domain registration, paid services or promotion.
+- The stable URL is https://cybit-limited.vercel.app/. Preview URLs vary by branch. Use only the default project .vercel.app alias for friends. No domain registration, paid services or promotion.
 
 ## Native Git deployment
 

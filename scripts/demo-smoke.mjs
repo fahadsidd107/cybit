@@ -32,10 +32,8 @@ try {
       if (r.status() >= 400) errors.push(r.status() + " " + r.url());
     });
     await p.goto(base + "/");
-    await p
-      .getByText(/Personal demo/)
-      .first()
-      .waitFor();
+    await p.locator("footer").getByText("Interactive demo").waitFor();
+    assert.equal(await p.getByText(/Personal demo/).count(), 0);
     await p.waitForSelector("[data-circuit][data-currents]");
     await p.mouse.move(10, 300);
     await p.mouse.move(width - 30, 440, { steps: 15 });

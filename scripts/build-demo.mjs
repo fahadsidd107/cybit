@@ -74,8 +74,9 @@ edit(
 edit(
   "layout.tsx",
   /<script[\s\S]*?\/>/,
-  '<aside style={{position:"relative",zIndex:5,textAlign:"center",fontSize:13,padding:7,background:"#321258",color:"white"}}>Personal demo · Sample data only · No live services</aside>',
+  "",
 );
+edit("layout.tsx", /<Logo \/>/, '<div><Logo /><small>Interactive demo</small></div>');
 edit("layout.tsx", /, "Portal"/, "");
 edit("shell.tsx", /"portal",/, "");
 edit(
