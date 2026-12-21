@@ -38,3 +38,5 @@ Full preview production build, check, lint and Vitest (5/5) passed. Chrome scrip
 
 ## 05 Vercel Hobby
 GitHub Actions passed for main 35c4b74. Vercel reported successful deployment for the same SHA. Anonymous GET https://cybit-limited.vercel.app/ returned 200 with noindex and CSP. Sample POST to contact and careers returned 405. Leads and payments API probes returned 404.
+
+Main 9390f7b triggered a second successful native deployment to the same URL. GitHub Actions passed. Full and static builds, check, 5 unit tests and local smoke passed. Signed-out Chrome on the public alias passed at 1280 and 375 px with 16 and 19 active currents, guide, Labs navigation, ERP, five simulations and restricted routes. Inspected both renders. Top banner absent, footer label present. Some requests cancelled on navigation. No PR preview tested.
