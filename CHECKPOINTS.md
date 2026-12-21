@@ -39,4 +39,4 @@ See [test evidence](TEST_RESULTS.md) and [remaining work](DEVELOPMENT_PROGRESS.m
 - [x] 03 Standalone Lab products. Open /labs, enter any of 12 simulations, switch views and reset. Preview tiles and responsive checks recorded in TEST_RESULTS.md. 02.008 remains open.
 
 - [x] 04 Local friends demo. See DEMO.md, SERVICE_AUDIT.md and TEST_RESULTS.md for publication scope, provider options and browser evidence.
-- [ ] 05 Await explicit publication approval. Push demo only, verify SHA, configure native Git integration, verify signed-out stable URL and subsequent branch updates. No business launch.
+- [ ] 05 Use main for cybit-limited, verify GitHub SHA, configure native Git integration, verify signed-out stable URL and subsequent branch updates. No business launch.
