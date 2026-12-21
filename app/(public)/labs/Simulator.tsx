@@ -45,7 +45,7 @@ export default function Simulator({ name }: { name: keyof typeof apps }) {
         <Link href="/labs">
           <ArrowLeft size={14} /> All Labs
         </Link>
-        <span>CYBIT {name} · Fictional demo</span>
+        <h1>CYBIT {name} · Fictional demo</h1>
         <button onClick={clear}>
           <RotateCcw size={15} /> Reset
         </button>

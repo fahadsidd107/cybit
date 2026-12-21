@@ -650,3 +650,5 @@ Depends on 31 · Repository runnable and actual completion status clear.
 - [x] M04 Contrast samples and opt-in sound checks
 - [x] M05 Record real Chrome motion and before/after screenshots
 - [x] M06 Resume Studio bootstrap and client walkthrough
+
+- [x] 03 Standalone Lab products. Open /labs, enter any of 12 simulations, switch views and reset. Preview tiles and responsive checks recorded in TEST_RESULTS.md. 02.008 remains open.

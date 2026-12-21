@@ -35,3 +35,5 @@ See [test evidence](TEST_RESULTS.md) and [remaining work](DEVELOPMENT_PROGRESS.m
 - [x] **02.2** Check both themes, mobile scrolling, reduced motion and opt-in sound. See [measurements](TEST_RESULTS.md).
 - [x] **02.3** Set up Studio with `npm run studio:setup`. Follow [the walkthrough](ADMIN_GUIDE.md) to check publication and client project visibility. Test accounts have been removed.
 - [ ] Founder review of Checkpoint 02. Next checkpoint covers broader role and private file permissions.
+
+- [x] 03 Standalone Lab products. Open /labs, enter any of 12 simulations, switch views and reset. Preview tiles and responsive checks recorded in TEST_RESULTS.md. 02.008 remains open.

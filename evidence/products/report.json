@@ -1,0 +1,704 @@
+{
+  "results": [
+    {
+      "name": "Dine",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Dine · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Menu",
+        "Cart",
+        "Kitchen",
+        "Admin preview",
+        "0 items · $0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Reserve",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Reserve · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Book a studio",
+        "My bookings",
+        "Studio A",
+        "Studio B",
+        "Day",
+        "Week",
+        "Month",
+        "← Earlier",
+        "Later →"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Property",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Property · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Listings",
+        "Favorites",
+        "Compare",
+        "Favorite",
+        "Compare",
+        "Simulate enquiry",
+        "View home",
+        "Favorite",
+        "Compare"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "ERP",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT ERP · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Overview",
+        "Purchasing",
+        "Finance",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Commerce",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Commerce · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Storefront",
+        "Cart",
+        "Orders",
+        "Products",
+        "0 items · $0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Mobile",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Mobile · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Fullscreen",
+        "Home",
+        "Browse",
+        "Profile",
+        "Alerts"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "CRM",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT CRM · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Deal board",
+        "Follow-ups"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Desk",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Desk · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Inbox",
+        "Help center",
+        "Create ticket",
+        "Simulate reply",
+        "→ Assigned",
+        "Simulate reply",
+        "→ Review",
+        "Simulate reply",
+        "→ Resolved"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Logistics",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Logistics · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Dispatch",
+        "Fleet routes",
+        "Create shipment",
+        "→ Collected",
+        "→ In transit",
+        "→ Delivered"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Analytics",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Analytics · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Overview",
+        "Monthly ledger",
+        "Revenue",
+        "Expenses",
+        "Growth",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Flow",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Flow · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Builder",
+        "Activity log",
+        "↓ Disconnect",
+        "＋ Connect",
+        "Run simulation"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Chain",
+      "width": 1280,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Chain · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Explorer",
+        "Wallet",
+        "Block 0 · BX734 →",
+        "Block 1 · BX791 →",
+        "Block 2 · BX848 →",
+        "Block 3 · BX905 →",
+        "Block 4 · BX962 →",
+        "Block 5 · BX1019 →"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Dine",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Dine · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Menu",
+        "Cart",
+        "Kitchen",
+        "Admin preview",
+        "0 items · $0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Reserve",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Reserve · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Book a studio",
+        "My bookings",
+        "Studio A",
+        "Studio B",
+        "Day",
+        "Week",
+        "Month",
+        "← Earlier",
+        "Later →"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Property",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Property · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Listings",
+        "Favorites",
+        "Compare",
+        "Favorite",
+        "Compare",
+        "Simulate enquiry",
+        "View home",
+        "Favorite",
+        "Compare"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "ERP",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT ERP · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Overview",
+        "Purchasing",
+        "Finance",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Commerce",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Commerce · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Storefront",
+        "Cart",
+        "Orders",
+        "Products",
+        "0 items · $0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Mobile",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Mobile · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Fullscreen",
+        "Home",
+        "Browse",
+        "Profile",
+        "Alerts"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "CRM",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT CRM · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Deal board",
+        "Follow-ups"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Desk",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Desk · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Inbox",
+        "Help center",
+        "Create ticket",
+        "Simulate reply",
+        "→ Assigned",
+        "Simulate reply",
+        "→ Review",
+        "Simulate reply",
+        "→ Resolved"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Logistics",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Logistics · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Dispatch",
+        "Fleet routes",
+        "Create shipment",
+        "→ Collected",
+        "→ In transit",
+        "→ Delivered"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Analytics",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Analytics · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Overview",
+        "Monthly ledger",
+        "Revenue",
+        "Expenses",
+        "Growth",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Flow",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Flow · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Builder",
+        "Activity log",
+        "↓ Disconnect",
+        "＋ Connect",
+        "Run simulation"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Chain",
+      "width": 375,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Chain · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Explorer",
+        "Wallet",
+        "Block 0 · BX734 →",
+        "Block 1 · BX791 →",
+        "Block 2 · BX848 →",
+        "Block 3 · BX905 →",
+        "Block 4 · BX962 →",
+        "Block 5 · BX1019 →"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Dine",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Dine · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Menu",
+        "Cart",
+        "Kitchen",
+        "Admin preview",
+        "0 items · $0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Reserve",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Reserve · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Book a studio",
+        "My bookings",
+        "Studio A",
+        "Studio B",
+        "Day",
+        "Week",
+        "Month",
+        "← Earlier",
+        "Later →"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Property",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Property · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Listings",
+        "Favorites",
+        "Compare",
+        "Favorite",
+        "Compare",
+        "Simulate enquiry",
+        "View home",
+        "Favorite",
+        "Compare"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "ERP",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT ERP · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Overview",
+        "Purchasing",
+        "Finance",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Commerce",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Commerce · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Storefront",
+        "Cart",
+        "Orders",
+        "Products",
+        "0 items · $0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0",
+        "Add to cart · 0"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Mobile",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Mobile · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Fullscreen",
+        "Home",
+        "Browse",
+        "Profile",
+        "Alerts"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "CRM",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT CRM · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Deal board",
+        "Follow-ups"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Desk",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Desk · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Inbox",
+        "Help center",
+        "Create ticket",
+        "Simulate reply",
+        "→ Assigned",
+        "Simulate reply",
+        "→ Review",
+        "Simulate reply",
+        "→ Resolved"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Logistics",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Logistics · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Dispatch",
+        "Fleet routes",
+        "Create shipment",
+        "→ Collected",
+        "→ In transit",
+        "→ Delivered"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Analytics",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Analytics · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Overview",
+        "Monthly ledger",
+        "Revenue",
+        "Expenses",
+        "Growth",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Flow",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Flow · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Builder",
+        "Activity log",
+        "↓ Disconnect",
+        "＋ Connect",
+        "Run simulation"
+      ],
+      "badImages": 0
+    },
+    {
+      "name": "Chain",
+      "width": 320,
+      "status": 200,
+      "overflow": 0,
+      "heading": "CYBIT Chain · Fictional demo",
+      "board": false,
+      "chat": false,
+      "controls": [
+        "Explorer",
+        "Wallet",
+        "Block 0 · BX734 →",
+        "Block 1 · BX791 →",
+        "Block 2 · BX848 →",
+        "Block 3 · BX905 →",
+        "Block 4 · BX962 →",
+        "Block 5 · BX1019 →"
+      ],
+      "badImages": 0
+    }
+  ],
+  "faults": []
+}
