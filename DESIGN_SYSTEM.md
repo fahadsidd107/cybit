@@ -9,3 +9,7 @@ Keep HTML text selectable and place electrical contrast protection on the canvas
 The persistent public Board uses a deterministic 55 CSS pixel routing cell with jittered junctions, two to four copper lanes, staggered 12–26 px graphite packages and 4–5 px pin lengths. The 210 px default activation radius comes from Studio. The shader composites a drifting lower copper layer and a restrained reflection. The Canvas surface keeps the graph, chips and travelling signals available independently of WebGL. Use violet and orange for transmission, white only for the hottest tips. Sound remains tied to circuit injection and uses the existing independent opt-in controls.
 
 Check the board in empty space, over copy and after a route change. Verify the idle, moving, stationary and pointer-exit counters in evidence/motherboard/checks.json. Use scripts/visual-audit.mjs for sampled text contrast. Do not infer motion from one frame.
+
+## Hero input modes
+
+Mount both decorative board canvases only above 800 CSS pixels with a hovering fine primary pointer. Touch scrolling and taps never inject electricity. The mobile dark homepage uses a single black page surface. Keep light mode and the independent Engineering Core intact. On desktop, mask copper and signals together near the pointer. Hide the board in the hero on exit. See evidence/hero for current reference captures, superseding older mobile board examples.

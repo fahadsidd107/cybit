@@ -34,18 +34,26 @@ try {
     await p.goto(base + "/");
     await p.locator("footer").getByText("Interactive demo").waitFor();
     assert.equal(await p.getByText(/Personal demo/).count(), 0);
-    await p.waitForSelector("[data-circuit][data-currents]");
-    await p.mouse.move(10, 300);
-    await p.mouse.move(width - 30, 440, { steps: 15 });
-    await p.waitForFunction(
-      () =>
-        Number(document.querySelector("[data-circuit]").dataset.currents) > 0,
-    );
-    console.log(
-      width,
-      "active",
-      await p.locator("[data-circuit]").getAttribute("data-currents"),
-    );
+    if (width < 801) {
+      await p.locator(".hero h1").waitFor();
+      assert.equal(
+        await p.locator("[data-circuit],[data-reflections]").count(),
+        0,
+      );
+    } else {
+      await p.locator("[data-circuit]").waitFor({ state: "attached" });
+      await p.mouse.move(10, 300);
+      await p.mouse.move(width - 160, 440, { steps: 15 });
+      await p.waitForFunction(
+        () =>
+          Number(document.querySelector("[data-circuit]").dataset.currents) > 0,
+      );
+      console.log(
+        width,
+        "active",
+        await p.locator("[data-circuit]").getAttribute("data-currents"),
+      );
+    }
     await p.screenshot({ path: "/tmp/cybit-demo-" + width + ".png" });
     await p.locator(".chat").click();
     await p.locator(".fly button").first().click();

@@ -32,7 +32,7 @@ Depends on 01 · Persistent CRUD and secure login verified.
 - [x] 02.005 Verify types
 - [x] 02.006 Verify migrations
 - [x] 02.007 Verify admin bootstrap
-- [ ] 02.008 Verify access controls
+- [x] 02.008 Verify access controls across staff roles, clients and private documents (see TEST_RESULTS.md)
 
 ## 03 Brand and design system · §3
 
@@ -651,7 +651,9 @@ Depends on 31 · Repository runnable and actual completion status clear.
 - [x] M05 Record real Chrome motion and before/after screenshots
 - [x] M06 Resume Studio bootstrap and client walkthrough
 
-- [x] 03 Standalone Lab products. Open /labs, enter any of 12 simulations, switch views and reset. Preview tiles and responsive checks recorded in TEST_RESULTS.md. 02.008 remains open.
+- [x] 03 Standalone Lab products. Open /labs, enter any of 12 simulations, switch views and reset. Preview tiles and responsive checks recorded in TEST_RESULTS.md.
 
 - [x] 04 Local friends demo. See DEMO.md, SERVICE_AUDIT.md and TEST_RESULTS.md for publication scope, provider options and browser evidence.
-- [x] 05 Verified automatic deployment from main to https://cybit-limited.vercel.app/ at 9390f7b. Signed-out desktop and mobile passed. Next engineering check is 02.008.
+- [x] 05 Verified automatic deployment from main to https://cybit-limited.vercel.app/ at 9390f7b. Signed-out desktop and mobile passed.
+
+- [x] 06 Local mobile hero and 02.008 permissions. See [before](evidence/hero/before.png), [after](evidence/hero/after.png) and TEST_RESULTS.md. Run npm run test:access against the local full app. No push or deployment.

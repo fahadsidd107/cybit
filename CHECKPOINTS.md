@@ -27,16 +27,18 @@ Open [the homepage](http://127.0.0.1:3117/) when Ready appears. If it reports th
 - [ ] **Your review of Checkpoint 01.** Report the step number and what you want changed, or approve moving on.
 - [x] **Checkpoint 02 — guided Studio and client testing.** See below.
 
-See [test evidence](TEST_RESULTS.md) and [remaining work](DEVELOPMENT_PROGRESS.md). No emails are delivered, no payment is taken and nothing is publicly deployed.
+See [test evidence](TEST_RESULTS.md) and [remaining work](DEVELOPMENT_PROGRESS.md). No emails are delivered, no payment is taken and only the static friends preview is public.
 
 ## Checkpoint 02 · Ready for review
 
 - [x] **02.1** Move slowly and quickly across the [homepage](http://127.0.0.1:3117/) and [Services](http://127.0.0.1:3117/services). Look for illuminated pins, branching currents and fading trails. Compare [rest](evidence/motherboard/rest.png) with [activation](evidence/motherboard/activated.png).
 - [x] **02.2** Check both themes, mobile scrolling, reduced motion and opt-in sound. See [measurements](TEST_RESULTS.md).
 - [x] **02.3** Set up Studio with `npm run studio:setup`. Follow [the walkthrough](ADMIN_GUIDE.md) to check publication and client project visibility. Test accounts have been removed.
-- [ ] Founder review of Checkpoint 02. Next checkpoint covers broader role and private file permissions.
+- [ ] Founder sign-off for Checkpoint 02. Engineering review and permission checks completed separately.
 
-- [x] 03 Standalone Lab products. Open /labs, enter any of 12 simulations, switch views and reset. Preview tiles and responsive checks recorded in TEST_RESULTS.md. 02.008 remains open.
+- [x] 03 Standalone Lab products. Open /labs, enter any of 12 simulations, switch views and reset. Preview tiles and responsive checks recorded in TEST_RESULTS.md.
 
 - [x] 04 Local friends demo. See DEMO.md, SERVICE_AUDIT.md and TEST_RESULTS.md for publication scope, provider options and browser evidence.
-- [x] 05 Verified automatic deployment from main to https://cybit-limited.vercel.app/ at 9390f7b. Signed-out desktop and mobile passed. Next engineering check is 02.008.
+- [x] 05 Verified automatic deployment from main to https://cybit-limited.vercel.app/ at 9390f7b. Signed-out desktop and mobile passed.
+
+- [x] 06 Local mobile hero and 02.008 permissions. See [before](evidence/hero/before.png), [after](evidence/hero/after.png) and TEST_RESULTS.md. Run npm run test:access against the local full app. No push or deployment.

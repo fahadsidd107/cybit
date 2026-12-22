@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 type Point = { x: number; y: number };
 type Junction = Point & {
@@ -286,7 +286,6 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
     frame = 0,
     last = 0,
     emit = 0,
-    ambient = 0,
     moved = 0,
     inside = false;
   const aim = { x: -400, y: -400 },
@@ -438,7 +437,7 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
       protect();
       gpu?.upload(1, mask);
     }
-    const active = inside || (now - moved < 700 && moved > 0);
+    const active = inside;
     activity += ((active ? 1 : 0) - activity) * Math.min(1, dt * 6);
     pointer.x += (aim.x - pointer.x) * Math.min(1, dt * 16);
     pointer.y += (aim.y - pointer.y) * Math.min(1, dt * 16);
@@ -502,14 +501,6 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
         if (closest.links.length)
           window.dispatchEvent(new Event("cybit-pulse"));
       }
-    }
-    if (!quiet && now - ambient > 2100) {
-      ambient = now;
-      spawn(
-        graph.nodes[(++sequence * 37) % graph.nodes.length],
-        sequence % 2 === 0,
-        0.42,
-      );
     }
     ctx!.save();
     ctx!.lineCap = "round";
@@ -644,34 +635,52 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
   }
   const controller = new AbortController();
   const opts = { passive: true, signal: controller.signal };
+  // Mask only the two decorative canvases. The processor has its own scene.
+  function localize() {
+    const hero = document.querySelector(".hero")?.getBoundingClientRect();
+    const belowHero = hero && aim.y >= hero.bottom;
+    const visible =
+      inside &&
+      (!hero ||
+        belowHero ||
+        (aim.y >= hero.top && aim.x >= hero.left && aim.x < hero.right));
+    const maskImage = `radial-gradient(circle at ${aim.x}px ${aim.y}px, black ${radius * 0.72}px, transparent ${radius * 1.35}px)`;
+    for (const layer of [surface, canvas]) {
+      layer.style.visibility = visible ? "visible" : "hidden";
+      layer.style.maskImage = maskImage;
+      layer.style.clipPath = belowHero
+        ? `inset(${Math.max(0, hero.bottom)}px 0 0)`
+        : "none";
+    }
+  }
   function move(e: PointerEvent) {
+    if (e.pointerType === "touch") return leave();
     if (activity < 0.04) {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
     }
     aim.x = e.clientX;
     aim.y = e.clientY;
-    inside = e.pointerType !== "touch";
+    inside = true;
+    localize();
     moved = performance.now();
   }
   const leave = () => {
     inside = false;
     moved = 0;
+    localize();
   };
   window.addEventListener("pointermove", move, opts);
   window.addEventListener("pointerdown", move, opts);
   document.documentElement.addEventListener("pointerleave", leave, opts);
   window.addEventListener("blur", leave, opts);
   window.addEventListener("resize", resize, opts);
+  window.addEventListener("resize", localize, opts);
   window.addEventListener(
     "scroll",
     () => {
       dirty = true;
-      if (matchMedia("(pointer:coarse)").matches) {
-        aim.x = width * 0.74;
-        aim.y = height * 0.55;
-        moved = performance.now();
-      }
+      localize();
     },
     opts,
   );
@@ -725,7 +734,23 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
   };
 }
 
+const desktop = "(min-width: 801px) and (hover: hover) and (pointer: fine)";
+function subscribe(notify: () => void) {
+  const media = matchMedia(desktop);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+}
+
 export default function Board() {
+  const enabled = useSyncExternalStore(
+    subscribe,
+    () => matchMedia(desktop).matches,
+    () => false,
+  );
+  return enabled ? <DesktopBoard /> : null;
+}
+
+function DesktopBoard() {
   const ref = useRef<HTMLCanvasElement>(null),
     surface = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -741,6 +766,7 @@ export default function Board() {
     width: "100%",
     height: "100%",
     zIndex: -1,
+    visibility: "hidden",
     pointerEvents: "none",
   } as const;
   return (

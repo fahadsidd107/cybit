@@ -806,3 +806,10 @@
     display: none;
   }
 }
+
+/* Paint the existing page surface to the viewport edges on touch homepages. */
+@media (max-width: 800px), (hover: none), (pointer: coarse), (pointer: none) {
+  :root[data-theme="dark"] .publicSite:has(.hero) {
+    background-color: #000;
+  }
+}
