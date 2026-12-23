@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, Component, type ReactNode } from "react";
 
@@ -29,17 +30,21 @@ export class Boundary extends Component<{ children: ReactNode }> {
     return this.state.failed ? null : this.props.children;
   }
 }
-export function Logo() {
+export function Logo({ name = "CYBIT", logo = "" } = {}) {
   return (
-    <Link className="brand" href="/" aria-label="CYBIT home">
-      <svg viewBox="0 0 56 56" width="40" height="40" aria-hidden>
-        <path
-          fill="#a855f7"
-          d="M37 5H15L3 28l12 23h22l-9-12h-7l-6-11 6-11h7Z"
-        />
-        <path fill="#ff7a18" d="M39 13l14 15-14 15-10-10 5-5-5-5Z" />
-      </svg>
-      CYBIT
+    <Link className="brand" href="/" aria-label={name + " home"}>
+      {logo ? (
+        <Image src={logo} unoptimized alt="" width={40} height={40} />
+      ) : (
+        <svg viewBox="0 0 56 56" width="40" height="40" aria-hidden>
+          <path
+            fill="#a855f7"
+            d="M37 5H15L3 28l12 23h22l-9-12h-7l-6-11 6-11h7Z"
+          />
+          <path fill="#ff7a18" d="M39 13l14 15-14 15-10-10 5-5-5-5Z" />
+        </svg>
+      )}
+      {name}
     </Link>
   );
 }
@@ -292,7 +297,23 @@ export function SearchBox({
     </div>
   );
 }
-export function Header({ sound }: { sound: boolean }) {
+export function Header({
+  sound,
+  initialTheme,
+  name,
+  logo,
+  ctaLabel,
+  ctaPath,
+  showInsights,
+}: {
+  sound: boolean;
+  initialTheme: string;
+  name: string;
+  logo: string;
+  ctaLabel: string;
+  ctaPath: string;
+  showInsights: boolean;
+}) {
   const [open, setOpen] = useState(""),
     [mobile, setMobile] = useState(false),
     [light, setLight] = useState(false);
@@ -304,17 +325,17 @@ export function Header({ sound }: { sound: boolean }) {
     setMobile(false);
     dialog.current?.close();
   }
-  function theme(value: boolean) {
+  function theme(value: boolean, persist = true) {
     document.documentElement.dataset.theme = value ? "light" : "dark";
     setLight(value);
     try {
-      localStorage.setItem("theme", value ? "light" : "dark");
+      if (persist) localStorage.setItem("theme", value ? "light" : "dark");
     } catch {}
   }
   useEffect(() => {
     try {
-      const light = localStorage.getItem("theme") === "light";
-      queueMicrotask(() => theme(light));
+      const light = (localStorage.getItem("theme") || initialTheme) === "light";
+      queueMicrotask(() => theme(light, false));
     } catch {}
     function key(e: KeyboardEvent) {
       if (e.key === "Escape") close();
@@ -332,7 +353,7 @@ export function Header({ sound }: { sound: boolean }) {
       document.removeEventListener("keydown", key);
       document.removeEventListener("pointerdown", outside);
     };
-  }, []);
+  }, [initialTheme]);
 
   return (
     <header
@@ -343,7 +364,7 @@ export function Header({ sound }: { sound: boolean }) {
       }}
     >
       <div className="wrap bar">
-        <Logo />
+        <Logo name={name} logo={logo} />
         <nav className={mobile ? "expanded" : ""} aria-label="Main">
           {Object.entries(nav).map(([key, paths]) => {
             const entries = catalogues[paths[0] as keyof typeof catalogues];
@@ -373,7 +394,7 @@ export function Header({ sound }: { sound: boolean }) {
               </div>
             );
           })}
-          <Link href="/insights">Insights</Link>
+          {showInsights && <Link href="/insights">Insights</Link>}
         </nav>
         <div className="tools">
           <button
@@ -412,8 +433,8 @@ export function Header({ sound }: { sound: boolean }) {
               </div>
             </div>
           )}
-          <Link className="btn" href="/start-project">
-            Start a Project <ArrowUpRight size={17} />
+          <Link className="btn" href={ctaPath}>
+            {ctaLabel || "Start a Project"} <ArrowUpRight size={17} />
           </Link>
           <button
             className="hamburger icon"

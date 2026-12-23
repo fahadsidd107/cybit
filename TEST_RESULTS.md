@@ -47,3 +47,20 @@ Main 9390f7b triggered a second successful native deployment to the same URL. Gi
 - Chrome 1440 × 900. Inspected desktop-rest, desktop-active and desktop-outside captures. Local violet and orange paths, active currents, hidden on header exit, detach and remount on breakpoint changes. One early test timed out while the export was being rebuilt. Repeated successfully after completion. Reproduce with node scripts/hero-check.mjs against the static preview on 3121.
 - Full production and static builds passed. Local static smoke passed at 1280 and 375. Type check initially flagged a null anonymous user in the expanded test. Corrected to undefined. Check, lint and Vitest 5/5 passed. Local integration verified publication and draft isolation. Playwright e2e 1/1 passed with disposable requests, recruitment and quotation downloads (own 200, other 404).
 - npm run test:access passed with disposable fixtures on local PostgreSQL 55438. Eight staff roles plus anonymous and client identities, 330 create/update/delete policy assertions across 11 collections, actual document updates and reads, direct PDF endpoints for sales, recruitment and delivery, tenant and unshared denials, exact shared bytes, no-store, revocation and cleanup. Inspected client documents in Chrome at 1280 and 375. This covers the named checks, not a full security audit.
+
+## 07 · 02.003 Studio collection verification
+
+The first inventory assertion expected 50 and stopped before writes. Parsing the master list identified 51 distinct collections, including Admin Users → admins and Client Users → clients. Corrected the expected count and checked configured list columns against the actual fields.
+
+Local PostgreSQL 55438 and Next production preview 3117. npm run test:collections authenticated a temporary Super Admin and exercised 50 other collection records. Verified persisted reads, editable titles/names/alt text, draft state where applicable, upload sizes and anonymous denial or filtering for non-media records. Chrome loaded each of 51 Studio lists at 1440 and 390 CSS pixels (102 checks). The corresponding fixture link appeared on each list, without page exceptions or public board canvases. Manually inspected both Organizations screenshots. Cleanup removed all 51 fixtures.
+
+npm run check, npm run lint, npm test (5/5), npm run build via preview, and npm run e2e (1/1) passed. Local email adapter absent as expected. Scope is collection availability, persisted records and Studio list access. Full editorial workflows, field completeness, testimonial approval and global controls remain separate.
+
+## 08 · 02.004 Studio globals
+
+Applied the additive site_settings migration to local PostgreSQL 55438. Generated Payload types. Verified owner updates and denied anonymous and Content Manager writes to Site settings and Site operations. Both restricted identities were denied private reads. No test inbox value appeared in public HTML. Temporary changes were restored and test administrators deleted.
+
+Chrome at 1440 and 390 loaded all three global forms. Inspected Site settings and the rendered homepage in both sizes. Verified announcement, CTA destination, light default, English locale, SEO title, noindex, footer, hidden Insights navigation, disabled assistant, marquee and board. Maintenance replaced Services and blocked a pre-opened contact form without creating a lead. The first selector included the hidden search palette. Narrowed to primary navigation and retained the searchable page. Fixed missing validator types before final checks.
+
+npm run check, lint, test (5/5), full production build, build:demo, test:demo and test:globals passed. Static WebKit 390 hero and Chrome 1440 cursor checks passed. Static defaults remain independent of live settings. Notification and analytics preferences have no external delivery or tracking implementation. Preset and contact options were not individually exercised in the browser.
+After restoring settings, the default homepage returned dark mode and the approved eyebrow. npm run e2e passed 1/1 including intake, tenant isolation, quotation downloads and recruitment.

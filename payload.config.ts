@@ -1,3 +1,4 @@
+import {siteGlobal,operationsGlobal} from './lib/site-globals'
 import {Forbidden,buildConfig,type Access,type CollectionConfig,type Field} from 'payload'
 import {postgresAdapter} from '@payloadcms/db-postgres'
 import {lexicalEditor} from '@payloadcms/richtext-lexical'
@@ -23,7 +24,7 @@ return data}]}
 for(const slug of 'pages services service-categories industries solutions technologies projects labs team-members blog-posts authors categories tags faqs pricing-plans estimator-rules navigation-items redirects legal-documents assistant-rules'.split(' ')){
 collections.push({slug,admin:{group:'Publishing',useAsTitle:'title'},versions:{drafts:true,maxPerDoc:20},access:{...permissions(editor,'Editor'),read:({req:{user}})=>user?.collection==='admins'&&[superuser,editor,'Editor'].includes(user.role)?true:{_status:{equals:'published'}}},fields:[txt('title',true),{type:'text',name:'slug',unique:true,required:true},memo('description'),{type:'richText',name:'body'},ref('image','media'),...(slug==='technologies'?[flag('hidden')]:[]),num('order'),flag('featured'),txt('seoTitle'),memo('seoDescription'),{type:'blocks',name:'sections',blocks:['hero','callout','faq','process','cta'].map(slug=>({slug,fields:[txt('heading'),memo('copy'),txt('link')]}))}]})}
 function add(slug:string,roles:string[],fields:Field[],group='Operations'){
-collections.push({slug,admin:{group,useAsTitle:'title',defaultColumns:['title','status','updatedAt']},access:permissions(...roles),fields:[txt('title',true),...fields,internal]})}
+collections.push({slug,admin:{group,useAsTitle:'title',defaultColumns:['title',...fields.some(field=>'name' in field && field.name==='status')?['status']:[],'updatedAt']},access:permissions(...roles),fields:[txt('title',true),...fields,internal]})}
 add('organizations',[sales,pm],[txt('website'),txt('country')])
 add('business-contacts',[sales],[org(),txt('email'),txt('phone')])
 const pipeline='New|Under Review|Qualified|Contacted|Meeting Requested|Meeting Scheduled|Proposal Preparation|Proposal Sent|Negotiation|Won|Lost|Archived'
@@ -48,4 +49,17 @@ for(const slug of ['media','private-uploads','applicant-documents','client-docum
 const media=slug==='media'
 collections.push({slug,upload:{staticDir:(media?'media/':'private/')+slug,mimeTypes:media?['image/jpeg','image/webp','image/png']:['application/pdf']},access:{...permissions(media?editor:slug==='applicant-documents'?hr:slug==='client-documents'?pm:sales),...(media?{read:()=>true}:{})},fields:media?[txt('alt',true),txt('license')]:slug==='client-documents'?[org(),flag('shared'),txt('category')]:[]})}
 for(const slug of ['notifications','email-delivery-records','activity-records','audit-events','testimonials'])add(slug,[],[memo('description'),txt('reference')])
-export default buildConfig({secret:process.env.PAYLOAD_SECRET!,serverURL:process.env.SITE_URL,admin:{user:'admins',meta:{titleSuffix:' · CYBIT Studio'}},typescript:{declare:false},db:postgresAdapter({pool:{connectionString:process.env.DATABASE_URL,max:10},push:false}),editor:lexicalEditor(),collections,globals:[{slug:'experience',access:{read:()=>true,update:allow(editor)},fields:[txt('headline'),memo('intro'),txt('greeting'),txt('founderURL'),num('speed',12,180,48),num('radius',160,240,210),flag('sound',true),flag('reverse')]}]})
+// Studio navigation only. Collection slugs and access policies stay stable.
+const studioGroups: Record<string, string> = {
+  admins: 'Accounts', clients: 'Accounts',
+  media: 'Publishing', testimonials: 'Publishing',
+  'client-documents': 'Delivery', 'applicant-documents': 'Recruitment',
+  'private-uploads': 'Commercial',
+  organizations: 'CRM', 'business-contacts': 'CRM', leads: 'CRM',
+  enquiries: 'CRM', opportunities: 'CRM', 'meeting-requests': 'CRM',
+}
+for (const collection of collections) {
+  const group = studioGroups[collection.slug]
+  if (group) collection.admin = { ...collection.admin, group }
+}
+export default buildConfig({secret:process.env.PAYLOAD_SECRET!,serverURL:process.env.SITE_URL,admin:{user:'admins',meta:{titleSuffix:' · CYBIT Studio'}},typescript:{declare:false},db:postgresAdapter({pool:{connectionString:process.env.DATABASE_URL,max:10},push:false}),editor:lexicalEditor(),collections,globals:[siteGlobal,operationsGlobal,{slug:'experience',access:{read:()=>true,update:allow(editor)},fields:[txt('headline'),memo('intro'),txt('greeting'),txt('founderURL'),num('speed',12,180,48),num('radius',160,240,210),flag('sound',true),flag('reverse')]}]})

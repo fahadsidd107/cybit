@@ -11,6 +11,7 @@ export async function submit(kind:string,jobId:number|undefined,_prev:string,for
  const recent=(attempts.get(ip)||[]).filter(t=>t>Date.now()-60000)
  if(recent.length>=8)return 'Please wait one minute before trying again.'
  attempts.set(ip,[...recent,Date.now()])
+ if((await (await db()).findGlobal({slug:'site-settings',overrideAccess:false})).maintenance)return 'Submissions are paused for maintenance.'
  const file=form.get('cv')
  form.delete('cv')
  const parsed=intake.safeParse(Object.fromEntries(form))

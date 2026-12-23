@@ -187,9 +187,13 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'site-settings': SiteSetting;
+    'site-operations': SiteOperation;
     experience: Experience;
   };
   globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'site-operations': SiteOperationsSelect<false> | SiteOperationsSelect<true>;
     experience: ExperienceSelect<false> | ExperienceSelect<true>;
   };
   locale: null;
@@ -4818,6 +4822,59 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  siteName?: string | null;
+  logo?: (number | null) | Media;
+  accent?: ('Signature orange' | 'Electric orange') | null;
+  headingFont?: ('Space Grotesk' | 'Inter') | null;
+  initialTheme?: ('dark' | 'light') | null;
+  locale?: ('en' | 'en-GB' | 'en-US') | null;
+  /**
+   * HTTPS origin for public metadata. Does not change DNS or authentication.
+   */
+  publicOrigin?: string | null;
+  eyebrow?: string | null;
+  ctaLabel?: string | null;
+  ctaPath?: ('/start-project' | '/contact' | '/book-meeting' | '/labs') | null;
+  showInsights?: boolean | null;
+  footerNote?: string | null;
+  announcement?: string | null;
+  publicEmail?: string | null;
+  whatsapp?: string | null;
+  socialURL?: string | null;
+  legalName?: string | null;
+  legalNotice?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  noIndex?: boolean | null;
+  enableAssistant?: boolean | null;
+  enableBoard?: boolean | null;
+  enableMarquee?: boolean | null;
+  maintenance?: boolean | null;
+  maintenanceMessage?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Planning settings only. No emails or tracking are enabled. Never store credentials here.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-operations".
+ */
+export interface SiteOperation {
+  id: number;
+  notificationInbox?: string | null;
+  notifyOnLead?: boolean | null;
+  notifyOnApplication?: boolean | null;
+  analyticsPlan?: ('Disabled' | 'Pending consent review') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "experience".
  */
 export interface Experience {
@@ -4832,6 +4889,54 @@ export interface Experience {
   reverse?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  logo?: T;
+  accent?: T;
+  headingFont?: T;
+  initialTheme?: T;
+  locale?: T;
+  publicOrigin?: T;
+  eyebrow?: T;
+  ctaLabel?: T;
+  ctaPath?: T;
+  showInsights?: T;
+  footerNote?: T;
+  announcement?: T;
+  publicEmail?: T;
+  whatsapp?: T;
+  socialURL?: T;
+  legalName?: T;
+  legalNotice?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  noIndex?: T;
+  enableAssistant?: T;
+  enableBoard?: T;
+  enableMarquee?: T;
+  maintenance?: T;
+  maintenanceMessage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-operations_select".
+ */
+export interface SiteOperationsSelect<T extends boolean = true> {
+  notificationInbox?: T;
+  notifyOnLead?: T;
+  notifyOnApplication?: T;
+  analyticsPlan?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

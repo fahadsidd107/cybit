@@ -19,6 +19,7 @@ const put = (p, data) => {
 };
 for (const p of [
   "postcss.config.mjs",
+  "lib/site-values.ts",
   "app/icon.svg",
   "app/apple-icon.png",
   "public/brand",
@@ -56,7 +57,7 @@ put(
 put("public/robots.txt", "User-agent: *\nDisallow: /\n");
 put(
   "lib/db.ts",
-  `export async function settings(){return {headline:"",intro:"",speed:48,radius:210,greeting:"Explore this fictional demo.",sound:true,reverse:false}}
+  `import {siteValues} from "./site-values";export async function settings(){return {...siteValues(),headline:"",intro:"",speed:48,radius:210,greeting:"Explore this fictional demo.",sound:true,reverse:false}}
 export async function content(_collection:string):Promise<Array<{hidden:boolean,logoURL:string,title:string,slug:string,description:string}>>{return []}`,
 );
 const edit = (file, regex, replacement) => {
@@ -71,12 +72,13 @@ edit(
   /metadataBase:[\s\S]*?title: \{/,
   "robots:{index:false,follow:false}, title: {",
 );
+edit("layout.tsx", /<script[\s\S]*?\/>/, "");
+edit("layout.tsx", /<Logo [^>]+>/, "<Logo /><small>Interactive demo</small>");
 edit(
   "layout.tsx",
-  /<script[\s\S]*?\/>/,
+  /\{\/\* Public contacts \*\/\}[\s\S]*?\{\/\* End contacts \*\/\}/,
   "",
 );
-edit("layout.tsx", /<Logo \/>/, '<div><Logo /><small>Interactive demo</small></div>');
 edit("layout.tsx", /, "Portal"/, "");
 edit("shell.tsx", /"portal",/, "");
 edit(

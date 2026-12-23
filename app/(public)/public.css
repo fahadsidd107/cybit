@@ -813,3 +813,4 @@
     background-color: #000;
   }
 }
+.siteNotice { padding: .6rem 5%; text-align: center; background: var(--panel); color: var(--text); }

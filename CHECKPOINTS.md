@@ -42,3 +42,7 @@ See [test evidence](TEST_RESULTS.md) and [remaining work](DEVELOPMENT_PROGRESS.m
 - [x] 05 Verified automatic deployment from main to https://cybit-limited.vercel.app/ at 9390f7b. Signed-out desktop and mobile passed.
 
 - [x] 06 Local mobile hero and 02.008 permissions. See [before](evidence/hero/before.png), [after](evidence/hero/after.png) and TEST_RESULTS.md. Run npm run test:access against the local full app. No push or deployment.
+
+- [x] 07 Local Studio collections. All 51 lists passed on desktop and mobile. See [Studio walkthrough](ADMIN_GUIDE.md) and [results](TEST_RESULTS.md). Next is 02.004 globals.
+
+- [x] 08 Studio globals. Run npm run preview and open [Site settings](http://127.0.0.1:3117/admin/globals/site-settings). See [walkthrough](ADMIN_GUIDE.md) and [test results](TEST_RESULTS.md). The static friends site remains independent. Next is 03.002 logo variants.

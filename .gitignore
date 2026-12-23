@@ -11,3 +11,6 @@ private/
 
 .demo-build/
 .vercel/
+
+# Local Payload uploads
+/media/

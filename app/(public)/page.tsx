@@ -18,21 +18,27 @@ export default async function Home() {
     <main>
       <div className="wrap hero">
         <div className="copy">
-          <div className="eyebrow">Engineering without limits</div>
+          <div className="eyebrow">
+            {s.eyebrow || "Engineering without limits"}
+          </div>
           <h1>
-            Engineering
-            <br />
-            what comes
-            <br />
-            <em>next.</em>
+            {s.headline || (
+              <>
+                Engineering
+                <br />
+                what comes
+                <br />
+                <em>next.</em>
+              </>
+            )}
           </h1>
           <p>
             {s.intro ||
               "We create, repair and evolve technology. Exceptional digital experiences, powerful enterprise software and intelligent business solutions."}
           </p>
           <div className="actions">
-            <Link className="btn" href="/start-project">
-              Start your project <ArrowUpRight size={19} />
+            <Link className="btn" href={s.ctaPath}>
+              {s.ctaLabel || "Start your project"} <ArrowUpRight size={19} />
             </Link>
             <Link className="btn ghost" href="#capabilities">
               <Layers3 size={17} /> Explore capabilities
@@ -45,7 +51,7 @@ export default async function Home() {
           </Boundary>
         </div>
       </div>
-      {rows.length > 0 && (
+      {s.enableMarquee && rows.length > 0 && (
         <Ticker
           speed={s.speed}
           reverse={s.reverse}
@@ -119,7 +125,7 @@ export default async function Home() {
           <div className="eyebrow">Founder</div>
           <Founder />
         </section>
-        {articles.length > 0 && (
+        {s.showInsights && articles.length > 0 && (
           <section className="band">
             <h2>Insights</h2>
             {articles.slice(0, 3).map((a) => (

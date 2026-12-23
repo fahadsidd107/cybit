@@ -27,8 +27,8 @@ Depends on 01 · Persistent CRUD and secure login verified.
 
 - [x] 02.001 Verify Docker Postgres
 - [x] 02.002 Verify adapter
-- [ ] 02.003 Verify collections
-- [ ] 02.004 Verify globals
+- [x] 02.003 Verify 51 collections in PostgreSQL and Studio (Checkpoint 07)
+- [x] 02.004 Verify global settings, access and frontend consumption (Checkpoint 08)
 - [x] 02.005 Verify types
 - [x] 02.006 Verify migrations
 - [x] 02.007 Verify admin bootstrap
