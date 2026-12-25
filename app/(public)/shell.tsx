@@ -38,10 +38,11 @@ export function Logo({ name = "CYBIT", logo = "" } = {}) {
       ) : (
         <svg viewBox="0 0 56 56" width="40" height="40" aria-hidden>
           <path
+            pathLength="100"
             fill="#a855f7"
             d="M37 5H15L3 28l12 23h22l-9-12h-7l-6-11 6-11h7Z"
           />
-          <path fill="#ff7a18" d="M39 13l14 15-14 15-10-10 5-5-5-5Z" />
+          <path pathLength="100" fill="#ff7a18" d="M39 13l14 15-14 15-10-10 5-5-5-5Z" />
         </svg>
       )}
       {name}

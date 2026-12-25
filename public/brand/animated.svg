@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><title>CYBIT</title><style>
+@media(prefers-reduced-motion:no-preference){
+path{stroke-dasharray:12 110;stroke-dashoffset:12;stroke-width:2;animation:charge .55s ease-out both}
+path:last-child{animation-delay:.32s}
+@keyframes charge{0%{stroke:#fff;stroke-dashoffset:12}100%{stroke:transparent;stroke-dashoffset:-100}}
+}</style><path pathLength="100" fill="#A855F7" d="M37 5H15L3 28l12 23h22l-9-12h-7l-6-11 6-11h7Z"/><path pathLength="100" fill="#FF7A18" d="M39 13l14 15-14 15-10-10 5-5-5-5Z"/></svg>
