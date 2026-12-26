@@ -42,7 +42,11 @@ export function Logo({ name = "CYBIT", logo = "" } = {}) {
             fill="#a855f7"
             d="M37 5H15L3 28l12 23h22l-9-12h-7l-6-11 6-11h7Z"
           />
-          <path pathLength="100" fill="#ff7a18" d="M39 13l14 15-14 15-10-10 5-5-5-5Z" />
+          <path
+            pathLength="100"
+            fill="#ff7a18"
+            d="M39 13l14 15-14 15-10-10 5-5-5-5Z"
+          />
         </svg>
       )}
       {name}
@@ -74,15 +78,34 @@ const nav: Record<string, string[]> = {
 };
 const label = (s: string) =>
   sections[s] ?? s.charAt(0).toUpperCase() + s.slice(1).replaceAll("-", " ");
+const defaultAudio = {
+  ambient: false,
+  electrical: false,
+  master: 55,
+  music: 35,
+  ticks: 45,
+  mute: false,
+};
+type AudioPrefs = typeof defaultAudio;
+function audible(p: AudioPrefs) {
+  return (
+    !p.mute &&
+    p.master > 0 &&
+    ((p.ambient && p.music > 0) || (p.electrical && p.ticks > 0))
+  );
+}
+function savedAudio(raw: string): AudioPrefs {
+  const values = JSON.parse(raw);
+  const next = { ...defaultAudio };
+  for (const key of ["master", "music", "ticks"] as const)
+    if (Number.isFinite(values?.[key]))
+      next[key] = Math.max(0, Math.min(100, Math.round(values[key])));
+  for (const key of ["mute", "electrical", "ambient"] as const)
+    if (typeof values?.[key] === "boolean") next[key] = values[key];
+  return next;
+}
 function Sound() {
-  const [prefs, setPrefs] = useState({
-    ambient: false,
-    electrical: false,
-    master: 55,
-    music: 35,
-    ticks: 45,
-    mute: false,
-  });
+  const [prefs, setPrefs] = useState(defaultAudio);
   const [error, setError] = useState(false);
   const lastPulse = useRef(-1);
   const engine = useRef<{
@@ -90,15 +113,36 @@ function Sound() {
     gain: GainNode;
     bed: GainNode;
   } | null>(null);
-  const active = useRef(false);
+  const playing = useRef(false);
+  const fail = () => {
+    playing.current = false;
+    const current = engine.current;
+    engine.current = null;
+    if (current) void current.ctx.close().catch(() => {});
+    setError(true);
+  };
   const [armed, arm] = useState(false);
-  const update = (change: Partial<typeof prefs>) => {
+  const update = (change: Partial<AudioPrefs>, resume = false) => {
     const next = { ...prefs, ...change };
     setPrefs(next);
     try {
       localStorage.setItem("cybit-audio", JSON.stringify(next));
     } catch {}
+    const requested =
+      resume || change.ambient === true || change.electrical === true;
+    if (!armed && !requested) return;
+    if (!next.ambient && !next.electrical) arm(false);
+    else if (requested) arm(true);
+    playing.current = audible(next);
     try {
+      if (!playing.current || document.hidden) {
+        const current = engine.current;
+        if (current) {
+          current.gain.gain.setValueAtTime(0, current.ctx.currentTime);
+          void current.ctx.suspend().catch(fail);
+        }
+        return;
+      }
       if (!engine.current) {
         const ctx = new AudioContext(),
           gain = ctx.createGain(),
@@ -106,6 +150,7 @@ function Sound() {
         gain.gain.value = bed.gain.value = 0;
         gain.connect(ctx.destination);
         bed.connect(gain);
+        engine.current = { ctx, gain, bed };
         for (const [i, hz] of [110, 164.81, 220.3, 277.18, 329.4].entries()) {
           const wave = ctx.createOscillator(),
             level = ctx.createGain(),
@@ -120,12 +165,9 @@ function Sound() {
           wave.start();
           lfo.start();
         }
-        engine.current = { ctx, gain, bed };
       }
       const { ctx, gain, bed } = engine.current;
-      void ctx.resume().catch(() => setError(true));
-      active.current = true;
-      arm(true);
+      if (ctx.state !== "running") void ctx.resume().catch(fail);
       gain.gain.setTargetAtTime(
         next.mute ? 0 : next.master / 100,
         ctx.currentTime,
@@ -137,19 +179,20 @@ function Sound() {
         0.2,
       );
     } catch {
-      setError(true);
+      fail();
     }
   };
   useEffect(() => {
     try {
       const saved = localStorage.getItem("cybit-audio");
       if (saved) {
-        const value = JSON.parse(saved);
-        queueMicrotask(() => setPrefs((v) => ({ ...v, ...value })));
+        const value = savedAudio(saved);
+        queueMicrotask(() => setPrefs(value));
       }
     } catch {}
     return () => {
-      void engine.current?.ctx.close();
+      playing.current = false;
+      void engine.current?.ctx.close().catch(() => {});
       engine.current = null;
     };
   }, []);
@@ -157,6 +200,8 @@ function Sound() {
     function pulse() {
       if (
         !engine.current ||
+        document.hidden ||
+        !playing.current ||
         !prefs.electrical ||
         prefs.ticks === 0 ||
         prefs.mute
@@ -166,27 +211,34 @@ function Sound() {
         t = ctx.currentTime;
       if (t - lastPulse.current < 0.24 || ctx.state !== "running") return;
       lastPulse.current = t;
-      const wave = ctx.createOscillator(),
-        level = ctx.createGain();
-      wave.type = "triangle";
-      wave.frequency.setValueAtTime(930, t);
-      wave.frequency.exponentialRampToValueAtTime(215, t + 0.058);
-      level.gain.setValueAtTime(0, t);
-      level.gain.linearRampToValueAtTime(
-        0.0001 + prefs.ticks * 0.00085,
-        t + 0.005,
-      );
-      level.gain.exponentialRampToValueAtTime(0.00001, t + 0.075);
-      wave.connect(level).connect(gain);
-      wave.start();
-      wave.stop(t + 0.08);
+      try {
+        const wave = ctx.createOscillator(),
+          level = ctx.createGain();
+        wave.type = "triangle";
+        wave.frequency.setValueAtTime(930, t);
+        wave.frequency.exponentialRampToValueAtTime(215, t + 0.058);
+        level.gain.setValueAtTime(0, t);
+        level.gain.linearRampToValueAtTime(
+          0.0001 + prefs.ticks * 0.00085,
+          t + 0.005,
+        );
+        level.gain.exponentialRampToValueAtTime(0.00001, t + 0.075);
+        wave.connect(level).connect(gain);
+        wave.start();
+        wave.onended = () => {
+          wave.disconnect();
+          level.disconnect();
+        };
+        wave.stop(t + 0.08);
+      } catch {
+        fail();
+      }
     }
     function visibility() {
       const ctx = engine.current?.ctx;
-      if (ctx && active.current)
-        void (document.hidden ? ctx.suspend() : ctx.resume()).catch(() =>
-          setError(true),
-        );
+      if (!ctx) return;
+      if (document.hidden || !playing.current) void ctx.suspend().catch(fail);
+      else void ctx.resume().catch(fail);
     }
     window.addEventListener("cybit-pulse", pulse);
     document.addEventListener("visibilitychange", visibility);
@@ -218,8 +270,12 @@ function Sound() {
           ))}
           {(["master", "music", "ticks"] as const).map((k) => (
             <label key={k}>
-              {k}
+              <span>
+                {k} {prefs[k]}%
+              </span>
               <input
+                aria-label={k}
+                aria-valuetext={prefs[k] + "%"}
                 type="range"
                 min="0"
                 max="100"
@@ -229,7 +285,10 @@ function Sound() {
             </label>
           ))}
           {(prefs.ambient || prefs.electrical) && !armed && (
-            <button className="btn" onClick={() => update({})}>
+            <button
+              className="btn"
+              onClick={() => update({ mute: false }, true)}
+            >
               Resume audio
             </button>
           )}

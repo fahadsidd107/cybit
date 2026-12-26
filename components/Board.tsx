@@ -154,28 +154,38 @@ function reflections(canvas: HTMLCanvasElement) {
   });
   if (!gl) return null;
   const program = gl.createProgram()!;
-  const compile = (kind: number, source: string) => {
-    const shader = gl.createShader(kind)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-      throw Error(gl.getShaderInfoLog(shader) || "Shader compile failure");
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  };
-  compile(
-    gl.VERTEX_SHADER,
-    `#version 300 es
+  const textures: WebGLTexture[] = [];
+  function dispose() {
+    gl!.useProgram(null);
+    textures.forEach((texture) => gl!.deleteTexture(texture));
+    gl!.deleteProgram(program);
+  }
+  try {
+    const compile = (kind: number, source: string) => {
+      const shader = gl.createShader(kind)!;
+      try {
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+          throw Error(gl.getShaderInfoLog(shader) || "Shader compile failure");
+        gl.attachShader(program, shader);
+      } finally {
+        gl.deleteShader(shader);
+      }
+    };
+    compile(
+      gl.VERTEX_SHADER,
+      `#version 300 es
     out vec2 uv;
     void main(){
       vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
       uv=vec2(p.x,1.-p.y);
       gl_Position=vec4(p*2.-1.,0.,1.);
     }`,
-  );
-  compile(
-    gl.FRAGMENT_SHADER,
-    `#version 300 es
+    );
+    compile(
+      gl.FRAGMENT_SHADER,
+      `#version 300 es
     precision highp float;
     uniform sampler2D copper,protection;
     uniform vec4 pointer;
@@ -198,59 +208,61 @@ function reflections(canvas: HTMLCanvasElement) {
       float dazzle=mix(luminance,1.-luminance,light)*intensity;
       result=vec4(color,trace.a*intensity*(1.-min(.97,scrim*(1.+dazzle*.32))));
     }`,
-  );
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-    throw Error(gl.getProgramInfoLog(program) || "Shader link failure");
-  gl.useProgram(program);
-  const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const pointer = uniform("pointer"),
-    size = uniform("size"),
-    light = uniform("light"),
-    reach = uniform("reach");
-  const textures = ["copper", "protection"].map((name, i) => {
-    const texture = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + i);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.uniform1i(uniform(name), i);
-    return texture;
-  });
-  return {
-    upload(index: number, source: HTMLCanvasElement) {
-      gl.activeTexture(gl.TEXTURE0 + index);
-      gl.texImage2D(
-        gl.TEXTURE_2D,
-        0,
-        gl.RGBA,
-        gl.RGBA,
-        gl.UNSIGNED_BYTE,
-        source,
-      );
-    },
-    draw(
-      p: Point,
-      gain: number,
-      time: number,
-      w: number,
-      h: number,
-      day: boolean,
-      radius: number,
-    ) {
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform4f(pointer, p.x, p.y, gain, time);
-      gl.uniform2f(size, w, h);
-      gl.uniform1f(light, day ? 1 : 0);
-      gl.uniform1f(reach, radius);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    },
-    dispose() {
-      textures.forEach((t) => gl.deleteTexture(t));
-      gl.deleteProgram(program);
-    },
-  };
+    );
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+      throw Error(gl.getProgramInfoLog(program) || "Shader link failure");
+    gl.useProgram(program);
+    const uniform = (name: string) => gl.getUniformLocation(program, name);
+    const pointer = uniform("pointer"),
+      size = uniform("size"),
+      light = uniform("light"),
+      reach = uniform("reach");
+    ["copper", "protection"].forEach((name, i) => {
+      const texture = gl.createTexture();
+      if (!texture) throw Error("Unable to allocate circuit texture");
+      textures.push(texture);
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(uniform(name), i);
+    });
+    return {
+      upload(index: number, source: HTMLCanvasElement) {
+        gl.activeTexture(gl.TEXTURE0 + index);
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.RGBA,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          source,
+        );
+      },
+      draw(
+        p: Point,
+        gain: number,
+        time: number,
+        w: number,
+        h: number,
+        day: boolean,
+        radius: number,
+      ) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform4f(pointer, p.x, p.y, gain, time);
+        gl.uniform2f(size, w, h);
+        gl.uniform1f(light, day ? 1 : 0);
+        gl.uniform1f(reach, radius);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+      dispose,
+    };
+  } catch (error) {
+    dispose();
+    throw error;
+  }
 }
 
 function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
@@ -265,8 +277,6 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
       );
     }
   }
-  restore();
-
   const ctx = canvas.getContext("2d");
   if (!ctx) throw Error("Canvas 2D unavailable");
   const base = document.createElement("canvas"),
@@ -425,11 +435,25 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
         });
     });
   }
+  function schedule() {
+    if (!frame && !document.hidden && !controller.signal.aborted)
+      frame = requestAnimationFrame(paint);
+  }
   function paint(now: number) {
-    frame = requestAnimationFrame(paint);
+    frame = 0;
+    if (document.hidden || controller.signal.aborted) return;
+    if (canvas.style.visibility === "hidden") {
+      if (dirty) {
+        protect();
+        gpu?.upload(1, mask);
+        canvas.dataset.zones = String(zones);
+      }
+      return;
+    }
+    schedule();
     const quiet =
       media.matches || document.documentElement.dataset.motion === "minimal";
-    if (document.hidden || now - last < (quiet ? 150 : 24)) return;
+    if (now - last < (quiet ? 150 : 24)) return;
     const dt = Math.min(quiet ? 0.16 : 0.08, (now - last) / 1000);
     last = now;
     if (dpr !== Math.min(devicePixelRatio, 1.6)) resize();
@@ -490,6 +514,7 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
         }
       if (closest && active && now - emit > (now - moved < 200 ? 185 : 740)) {
         emit = now;
+        const priorCount = pulses.length;
         spawn(closest, ++sequence % 2 === 0, 1, true);
         const fast = distance(pointer, aim) > 34;
         if (!quiet && sources.length) {
@@ -498,7 +523,7 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
           if (fast && sources.length > 2)
             spawn(sources[(sequence + 2) % sources.length], true, 0.84, true);
         }
-        if (closest.links.length)
+        if (!quiet && pulses.length > priorCount)
           window.dispatchEvent(new Event("cybit-pulse"));
       }
     }
@@ -644,6 +669,19 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
       (!hero ||
         belowHero ||
         (aim.y >= hero.top && aim.x >= hero.left && aim.x < hero.right));
+    if (visible) schedule();
+    else if (frame || activity) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      activity = 0;
+      pulses = [];
+      graph.nodes.forEach((node) => {
+        node.heat = 0;
+      });
+      canvas.dataset.currents = "0";
+      canvas.dataset.hotChips = "0";
+      lastStats = -Infinity;
+    }
     const maskImage = `radial-gradient(circle at ${aim.x}px ${aim.y}px, black ${radius * 0.72}px, transparent ${radius * 1.35}px)`;
     for (const layer of [surface, canvas]) {
       layer.style.visibility = visible ? "visible" : "hidden";
@@ -674,6 +712,14 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
   window.addEventListener("pointerdown", move, opts);
   document.documentElement.addEventListener("pointerleave", leave, opts);
   window.addEventListener("blur", leave, opts);
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (document.hidden) leave();
+      else schedule();
+    },
+    opts,
+  );
   window.addEventListener("resize", resize, opts);
   window.addEventListener("resize", localize, opts);
   window.addEventListener(
@@ -686,6 +732,7 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
   );
   const invalidate = () => {
     dirty = true;
+    if (!canvas.dataset.zones) schedule();
   };
   document.fonts.addEventListener("loadingdone", invalidate, opts);
   const changes = new MutationObserver(invalidate);
@@ -722,16 +769,25 @@ function mount(canvas: HTMLCanvasElement, surface: HTMLCanvasElement) {
     opts,
   );
   canvas.addEventListener("contextrestored", resize, opts);
-  resize();
-  frame = requestAnimationFrame(paint);
-  return () => {
+  function cleanup() {
     cancelAnimationFrame(frame);
     controller.abort();
     gpu?.dispose();
     changes.disconnect();
     theme.disconnect();
     boxes.disconnect();
-  };
+    for (const buffer of [base, bounds, mask, canvas, surface])
+      buffer.width = 0;
+  }
+  try {
+    restore();
+    resize();
+    schedule();
+    return cleanup;
+  } catch (error) {
+    cleanup();
+    throw error;
+  }
 }
 
 const desktop = "(min-width: 801px) and (hover: hover) and (pointer: fine)";

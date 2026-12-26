@@ -13,3 +13,15 @@ Check the board in empty space, over copy and after a route change. Verify the i
 ## Hero input modes
 
 Mount both decorative board canvases only above 800 CSS pixels with a hovering fine primary pointer. Touch scrolling and taps never inject electricity. The mobile dark homepage uses a single black page surface. Keep light mode and the independent Engineering Core intact. On desktop, mask copper and signals together near the pointer. Hide the board in the hero on exit. See evidence/hero for current reference captures, superseding older mobile board examples.
+
+## Brand assets and controls
+
+The original paths in app/icon.svg are the reference for the two-color mark and the extruded mark in the Engineering Core. The dark and light horizontal exports target their named backgrounds. For a wordmark that follows the system color scheme use horizontal.svg. Use mono.svg inline to inherit the parent text color. The standalone animated.svg plays once. The header and footer play a short stroke on hover or keyboard focus with a 320 ms offset between the two paths. Reduced motion keeps the mark still.
+
+Run `npm run test:design` against the local full preview with default Studio branding. Review evidence/design for the logo sheet and the capability cards at 1440 and 390 CSS pixels. The automated accessibility scan covers link naming and detectable color contrast issues on the brand, hero actions and tile links. It cannot certify contrast against every animated or transparent surface.
+
+## Sound and playback
+
+Both channels start off. Only an explicit channel activation or Resume audio starts playback in a new session. Sliders show percentages and retain their settings. The master control scales both channels, music scales the ambient bed, and ticks scales the short triangle envelope. Saved preferences are constrained to booleans and 0–100 levels.
+
+A tick needs a newly injected moving current. A 240 ms audio-clock interval limits repeats. The touch layout has no circuit layer and therefore no pointer-generated ticks. Reduced motion skips current-triggered ticks. Global mute, zero audible channels and a hidden document suspend playback. A visible document resumes only an already activated, audible session. The mobile Resume audio button is separate from the desktop project CTA.

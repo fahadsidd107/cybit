@@ -39,12 +39,12 @@ Depends on 01 · Persistent CRUD and secure login verified.
 Depends on 02 · Responsive branded UI and contrast verified.
 
 - [x] 03.001 Verify Exact logo
-- [ ] 03.002 Verify variants
+- [x] 03.002 Verify variants
 - [x] 03.003 Verify fonts
 - [x] 03.004 Verify tokens
 - [x] 03.005 Verify dimensional headings
-- [ ] 03.006 Verify cards
-- [ ] 03.007 Verify buttons
+- [x] 03.006 Verify cards
+- [x] 03.007 Verify buttons
 - [x] 03.008 Verify themes
 
 ## 04 Global circuit engine · §4
@@ -58,7 +58,7 @@ Depends on 03 · Visible moving current and chip activation verified in browser.
 - [x] 04.005 Verify branching pulses
 - [x] 04.006 Verify dissipation
 - [x] 04.007 Verify fallbacks
-- [ ] 04.008 Verify cleanup
+- [x] 04.008 Verify cleanup on blur, navigation, viewport changes and GPU initialization failure
 
 ## 05 Readability protection · §5
 
@@ -73,12 +73,12 @@ Depends on 04 · Worst-state contrast passes; subdued current remains visible.
 
 Depends on 05 · Audio controls work and failures are isolated.
 
-- [ ] 06.001 Verify Electrical pulses
+- [x] 06.001 Verify Electrical pulses
 - [x] 06.002 Verify ambient synthesis
 - [x] 06.003 Verify explicit opt-in
 - [x] 06.004 Verify independent mute
-- [ ] 06.005 Verify volume
-- [ ] 06.006 Verify suspend
+- [x] 06.005 Verify volume
+- [x] 06.006 Verify suspend
 
 ## 07 Engineering Core · §6
 

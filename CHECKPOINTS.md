@@ -46,3 +46,9 @@ See [test evidence](TEST_RESULTS.md) and [remaining work](DEVELOPMENT_PROGRESS.m
 - [x] 07 Local Studio collections. All 51 lists passed on desktop and mobile. See [Studio walkthrough](ADMIN_GUIDE.md) and [results](TEST_RESULTS.md). Next is 02.004 globals.
 
 - [x] 08 Studio globals. Run npm run preview and open [Site settings](http://127.0.0.1:3117/admin/globals/site-settings). See [walkthrough](ADMIN_GUIDE.md) and [test results](TEST_RESULTS.md). The static friends site remains independent. Next is 03.002 logo variants.
+
+- [x] 09 Phase 03 logo variants, cards and buttons. Open [Home](http://127.0.0.1:3117/), hover the logo, follow Explore capabilities and activate a service card in both themes. See [visual evidence](evidence/design/) and TEST_RESULTS.md. Next is 04.008 Board cleanup.
+
+- [x] 10 Circuit cleanup. Open [Labs](http://127.0.0.1:3117/labs), enter ERP, return with All Labs and move the pointer. Verify that only the index responds. Run npm run test:board for resource checks. Next is audio verification.
+
+- [x] 11 Audio. In [Home](http://127.0.0.1:3117/) open Sound settings, enable the soundtrack, adjust volume and reload. Confirm silence until Resume audio. On desktop check electrical ticks over active traces. Run npm run test:audio. Next is navigation CTA and keyboard verification.

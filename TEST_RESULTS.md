@@ -64,3 +64,27 @@ Chrome at 1440 and 390 loaded all three global forms. Inspected Site settings an
 
 npm run check, lint, test (5/5), full production build, build:demo, test:demo and test:globals passed. Static WebKit 390 hero and Chrome 1440 cursor checks passed. Static defaults remain independent of live settings. Notification and analytics preferences have no external delivery or tracking implementation. Preset and contact options were not individually exercised in the browser.
 After restoring settings, the default homepage returned dark mode and the approved eyebrow. npm run e2e passed 1/1 including intake, tenant isolation, quotation downloads and recruitment.
+
+## 09 · Phase 03 design verification
+
+Earlier webpack cache writes ran out of disk space. The initial browser test started before the app was ready. The next run exposed an axe setup error. Fixed the test to create an explicit browser context and ran against the rebuilt production preview after it became ready. The fresh build compiled successfully. Next ignored a lockfile outside the repository.
+
+- npm run check, npm run lint, npm test (5/5), npm run build via preview, npm run test:design and npm run e2e (1/1) passed.
+- Compared both approved paths with the favicon, six served SVG variants and inline header mark. Checked Apple icon (180 × 180), social graphic (1200 × 630), rendered variant sheet, Core readiness and the matching polygon coordinates in Core.tsx used by CoreScene extrusion. Verified staggered animation on hover and static reduced motion.
+- Chrome 1440 and iPhone 13 WebKit emulation 390, both themes. Checked action height of at least 44 CSS pixels, horizontal fit, capabilities anchor, first card destination, project form navigation, desktop keyboard focus and mobile tap. Scoped axe link-name and color-contrast scans reported no violations. Inspected evidence/design screenshots. This was not a full accessibility audit or a physical phone test.
+
+## 10 · 04.008 Circuit cleanup
+
+Chrome at 1440 × 900 on local production preview. npm run test:board confirmed the same canvas persisted between Services and Labs. Blur stopped board draws and pointer motion restarted them. Ran two ERP entry/return cycles and three narrow/wide cycles plus final teardown in each of two modes. Normal WebGL and Canvas fallback after six deliberate second-texture allocation failures both finished with zero tracked programs, shaders, textures, active board listener controllers or detached canvas draws. Counts measure explicit release calls, not browser heap or driver memory. WebKit iPhone 13 emulation showed no board canvases after tapping and scrolling.
+
+npm run check, lint, test (5/5), production build via preview, test:design and e2e (1/1) passed. Inspected desktop and mobile captures. No deployment.
+
+## 11 · Phase 06 audio
+
+The first two WebKit runs timed out on Resume audio. Saved preferences were present, but a mobile CSS selector also hid the nested audio button. Restricted the selector to direct toolbar CTAs. Final npm run test:audio passed in Chrome 1440 and iPhone 13 WebKit emulation 390. Inspected both panels in evidence/audio.
+
+- A fresh page and a reload with saved enabled channels had zero audio contexts after a volume adjustment until explicit activation. Master and music zero suspended playback, and so did tick volume zero with only electrical enabled. Mute survived simulated hidden/visible events. Unmuted playback suspended and resumed. These tests use real AudioContexts with a simulated document visibility change.
+- Measured ambient RMS approximately 0.042 in both engines at maximum settings using a Web Audio analyser. This is a digital signal measurement, not a listening test or physical loudness reading.
+- Chrome recorded seven board events across the run and three triangle starts during enabled playback, each scheduled within 1 ms of its event, at least 240 ms apart. This measures scheduling, not speaker latency. A deliberately unavailable AudioContext left the board and project form functional.
+- Full production build, type check, lint, five unit tests, board cleanup and e2e (1/1) passed. No external delivery or deployment.
+- Final npm run test:design passed both themes at 1440 and 390 after narrowing the CTA selector.
